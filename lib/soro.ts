@@ -45,18 +45,21 @@ function describe(path: string): string {
   return `${SORO_API_BASE}/api/embed/<token>${path}`
 }
 
+/** Distinct from a JSON `null` body, which is an unexpected 200 payload. */
+const HTTP_404 = Symbol('soro-http-404')
+
 async function fetchJson(
   path: string,
   tags: string[],
   { allow404 }: { allow404: boolean }
-): Promise<unknown | null> {
+): Promise<unknown | typeof HTTP_404> {
   let response: Response
   try {
     response = await fetch(embedUrl(path), { next: { revalidate: 3600, tags } })
   } catch (cause) {
     throw new SoroUpstreamError(`Soro request failed: ${describe(path)}`, { cause })
   }
-  if (response.status === 404 && allow404) return null
+  if (response.status === 404 && allow404) return HTTP_404
   if (!response.ok) {
     throw new SoroUpstreamError(`Soro returned ${response.status}: ${describe(path)}`)
   }
@@ -126,7 +129,12 @@ async function fetchListPage(page: number): Promise<SoroListPage> {
  */
 export async function getSoroArticles(): Promise<SoroArticle[]> {
   const first = await fetchListPage(1)
-  const lastPage = Math.min(first.totalPages, MAX_LIST_PAGES)
+  if (first.totalPages > MAX_LIST_PAGES) {
+    throw new SoroUpstreamError(
+      `Soro advertised ${first.totalPages} list pages, which exceeds the ${MAX_LIST_PAGES}-page cap`
+    )
+  }
+  const lastPage = first.totalPages
   const rest = await Promise.all(
     Array.from({ length: Math.max(lastPage - 1, 0) }, (_, i) => fetchListPage(i + 2))
   )
@@ -163,7 +171,7 @@ export async function getSoroArticleBySlug(slug: string): Promise<SoroArticle | 
   const data = await fetchJson(path, [SORO_ARTICLES_TAG, SORO_ARTICLE_CONTENT_TAG], {
     allow404: true,
   })
-  if (data === null) return null
+  if (data === HTTP_404) return null
   return asArticle(data, path)
 }
 
@@ -173,11 +181,21 @@ export async function getSoroArticleBySlug(slug: string): Promise<SoroArticle | 
  * Null on a confirmed 404 or an empty body; throws SoroUpstreamError otherwise.
  */
 export async function getSoroArticleContent(articleId: string): Promise<string | null> {
+  const path = `/article/${encodeURIComponent(articleId)}`
   const data = await fetchJson(
-    `/article/${encodeURIComponent(articleId)}`,
+    path,
     [SORO_ARTICLE_CONTENT_TAG, `${SORO_ARTICLE_CONTENT_TAG}:${articleId}`],
     { allow404: true }
   )
-  if (!isRecord(data)) return null
+  if (data === HTTP_404) return null
+  // A valid payload has a content field that is a string or null. An error
+  // object, or any other shape, is an upstream failure — not an empty body.
+  if (
+    !isRecord(data) ||
+    !('content' in data) ||
+    (data.content !== null && typeof data.content !== 'string')
+  ) {
+    throw new SoroUpstreamError(`Soro returned an unexpected content shape: ${describe(path)}`)
+  }
   return typeof data.content === 'string' && data.content ? data.content : null
 }

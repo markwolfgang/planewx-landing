@@ -1,9 +1,20 @@
 "use client"
 
 import Link from "next/link"
+import { useRouter } from "next/navigation"
+import { startTransition } from "react"
 
 /** Route-level error boundary. Shows a calm message; never the error text. */
 export default function Error({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
+  const router = useRouter()
+
+  function retry() {
+    startTransition(() => {
+      router.refresh()
+      reset()
+    })
+  }
+
   return (
     <main
       data-testid="planewx-error"
@@ -18,7 +29,7 @@ export default function Error({ reset }: { error: Error & { digest?: string }; r
         <div className="mt-8 flex flex-col gap-3">
           <button
             type="button"
-            onClick={() => reset()}
+            onClick={retry}
             className="inline-flex min-h-11 items-center justify-center rounded-xl bg-sky-600 px-5 text-base font-semibold text-white transition-colors hover:bg-sky-500"
           >
             Try again

@@ -134,19 +134,21 @@ describe("getSoroArticles", () => {
     await expect(getSoroArticles()).rejects.toThrow(/no articles/i)
   })
 
-  it("stops at 100 pages even if totalPages is higher", async () => {
+  it("throws when totalPages exceeds the 100-page cap, without treating a partial list as complete", async () => {
     installFetch((url) => {
       const page = Number(url.searchParams.get("page") ?? "1")
       return json({ articles: [article(`p${page}`)], page, totalPages: 250 })
     })
-    const articles = await getSoroArticles()
-    expect(articles).toHaveLength(100)
-    const pages = calls
-      .map((c) => Number(c.url.searchParams.get("page")))
-      .sort((a, b) => a - b)
-    expect(pages).toHaveLength(100)
-    expect(pages[0]).toBe(1)
-    expect(pages[pages.length - 1]).toBe(100)
+    const err = await getSoroArticles().then(
+      () => {
+        throw new Error("expected getSoroArticles to reject")
+      },
+      (reason: unknown) => reason
+    )
+    expect(err).toBeInstanceOf(SoroUpstreamError)
+    expect((err as Error).message).toMatch(/exceeds the 100-page cap/i)
+    const pages = calls.map((c) => Number(c.url.searchParams.get("page")))
+    expect(pages).toEqual([1])
   })
 })
 
@@ -162,6 +164,11 @@ describe("getSoroArticleBySlug", () => {
   it("returns null only on a confirmed 404", async () => {
     installFetch(pagedHandler())
     await expect(getSoroArticleBySlug("no-such-post")).resolves.toBeNull()
+  })
+
+  it("throws when the slug endpoint returns HTTP 200 with JSON null, instead of treating it as a 404", async () => {
+    installFetch(() => json(null))
+    await expect(getSoroArticleBySlug("alpha")).rejects.toBeInstanceOf(SoroUpstreamError)
   })
 
   it("throws on 5xx instead of reporting a miss", async () => {
@@ -211,6 +218,16 @@ describe("getSoroArticleContent", () => {
   it("returns null on a confirmed 404", async () => {
     installFetch(() => json({ error: "Not found" }, 404))
     await expect(getSoroArticleContent("abc")).resolves.toBeNull()
+  })
+
+  it("returns null on a valid empty content body", async () => {
+    installFetch(() => json({ content: "" }))
+    await expect(getSoroArticleContent("abc")).resolves.toBeNull()
+  })
+
+  it("throws on a 200 error object with no content, instead of returning null", async () => {
+    installFetch(() => json({ error: "maintenance" }))
+    await expect(getSoroArticleContent("abc")).rejects.toBeInstanceOf(SoroUpstreamError)
   })
 
   it("throws on upstream failure so ISR keeps the previous page", async () => {

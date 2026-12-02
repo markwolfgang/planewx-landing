@@ -1,10 +1,22 @@
 "use client"
 
+import { useRouter } from "next/navigation"
+import { startTransition } from "react"
+
 /**
  * Last-resort boundary for errors in the root layout. Replaces the whole
  * document, so it carries its own html/body and inline styles (no app CSS).
  */
 export default function GlobalError({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
+  const router = useRouter()
+
+  function retry() {
+    startTransition(() => {
+      router.refresh()
+      reset()
+    })
+  }
+
   return (
     <html lang="en">
       <body
@@ -29,7 +41,7 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
           <div style={{ marginTop: "2rem", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
             <button
               type="button"
-              onClick={() => reset()}
+              onClick={retry}
               style={{
                 minHeight: "2.75rem",
                 border: 0,
