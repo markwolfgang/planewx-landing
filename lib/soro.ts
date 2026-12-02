@@ -140,6 +140,12 @@ export async function getSoroArticles(): Promise<SoroArticle[]> {
       articles.push(article)
     }
   }
+  // A 200 with zero articles is not a healthy catalog (Soro has ~139 posts).
+  // Treat it as upstream failure so ISR keeps the last good /blog and sitemap
+  // instead of caching an empty list for the revalidate window.
+  if (articles.length === 0) {
+    throw new SoroUpstreamError('Soro returned no articles')
+  }
   return articles
 }
 

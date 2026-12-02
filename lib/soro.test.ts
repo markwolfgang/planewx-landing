@@ -127,6 +127,27 @@ describe("getSoroArticles", () => {
     await getSoroArticles()
     expect(calls.every((c) => (c.init as RequestInit | undefined)?.cache !== "no-store")).toBe(true)
   })
+
+  it("throws SoroUpstreamError when a 200 list has no articles, so ISR keeps the stale page", async () => {
+    installFetch(() => json({ articles: [], page: 1, totalPages: 0 }))
+    await expect(getSoroArticles()).rejects.toBeInstanceOf(SoroUpstreamError)
+    await expect(getSoroArticles()).rejects.toThrow(/no articles/i)
+  })
+
+  it("stops at 100 pages even if totalPages is higher", async () => {
+    installFetch((url) => {
+      const page = Number(url.searchParams.get("page") ?? "1")
+      return json({ articles: [article(`p${page}`)], page, totalPages: 250 })
+    })
+    const articles = await getSoroArticles()
+    expect(articles).toHaveLength(100)
+    const pages = calls
+      .map((c) => Number(c.url.searchParams.get("page")))
+      .sort((a, b) => a - b)
+    expect(pages).toHaveLength(100)
+    expect(pages[0]).toBe(1)
+    expect(pages[pages.length - 1]).toBe(100)
+  })
 })
 
 describe("getSoroArticleBySlug", () => {
@@ -195,5 +216,45 @@ describe("getSoroArticleContent", () => {
   it("throws on upstream failure so ISR keeps the previous page", async () => {
     installFetch(() => new Response("oops", { status: 500 }))
     await expect(getSoroArticleContent("abc")).rejects.toBeInstanceOf(SoroUpstreamError)
+  })
+})
+
+/** Assert Soro errors name the path with the <token> placeholder, never a raw embed id.
+ *  Failures throw a fixed message so a leak is not printed in the assertion. */
+async function expectRedacted(promise: Promise<unknown>) {
+  try {
+    await promise
+  } catch (err) {
+    if (!(err instanceof SoroUpstreamError)) {
+      throw new Error(`expected SoroUpstreamError, got ${err instanceof Error ? err.name : typeof err}`)
+    }
+    const msg = err.message
+    if (!msg.includes("/api/embed/<token>")) {
+      throw new Error("SoroUpstreamError is missing the redacted /api/embed/<token> path")
+    }
+    if (/\/api\/embed\/(?!<token>)[^/\s?]+/.test(msg)) {
+      throw new Error("SoroUpstreamError included a raw embed path segment instead of <token>")
+    }
+    return
+  }
+  throw new Error("expected SoroUpstreamError to be thrown")
+}
+
+describe("SoroUpstreamError redaction", () => {
+  it("redacts the embed token in list, slug, and content errors", async () => {
+    installFetch(() => new Response("oops", { status: 503 }))
+    await expectRedacted(getSoroArticles())
+    await expectRedacted(getSoroArticleBySlug("alpha"))
+    await expectRedacted(getSoroArticleContent("abc"))
+
+    installFetch(() => {
+      throw new TypeError("fetch failed")
+    })
+    await expectRedacted(getSoroArticles())
+    await expectRedacted(getSoroArticleBySlug("alpha"))
+
+    installFetch(() => new Response("<html>nope</html>", { status: 200 }))
+    await expectRedacted(getSoroArticles())
+    await expectRedacted(getSoroArticleBySlug("alpha"))
   })
 })
