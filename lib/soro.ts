@@ -16,73 +16,162 @@ export interface SoroArticle {
   image: string
 }
 
-type ArticlesCacheMode = 'default' | 'no-store'
-
-function articlesFetchInit(mode: ArticlesCacheMode): RequestInit {
-  if (mode === 'no-store') {
-    return { cache: 'no-store' }
+/**
+ * Raised when Soro cannot be reached or answers with something we do not
+ * understand (network error, non-2xx other than a 404 on a single slug, bad
+ * JSON, unexpected shape). Callers must let it propagate: inside ISR, a thrown
+ * render keeps serving the previous good page, whereas a swallowed failure gets
+ * cached as "no articles" or a 404 for the whole revalidate window.
+ */
+export class SoroUpstreamError extends Error {
+  constructor(message: string, options?: { cause?: unknown }) {
+    super(message, options)
+    this.name = 'SoroUpstreamError'
   }
-  return { next: { revalidate: 3600, tags: [SORO_ARTICLES_TAG] } }
 }
 
-async function fetchSoroArticles(mode: ArticlesCacheMode): Promise<SoroArticle[]> {
-  try {
-    const script = await fetch(
-      `${SORO_API_BASE}/api/embed/${SORO_TOKEN}?theme=dark`,
-      articlesFetchInit(mode)
-    ).then((r) => r.text())
+/** Upper bound on list pages, a guard against a bad totalPages value. */
+const MAX_LIST_PAGES = 100
 
-    const match = script.match(/var SORO_ARTICLES = (\[[\s\S]*?\]);/)
-    if (!match) return []
-    return JSON.parse(match[1]) as SoroArticle[]
-  } catch {
-    return []
+/** Slugs Soro can issue. Anything else cannot exist, so skip the network. */
+const SAFE_SLUG = /^[A-Za-z0-9][A-Za-z0-9_-]*$/
+
+function embedUrl(path: string): string {
+  return `${SORO_API_BASE}/api/embed/${SORO_TOKEN}${path}`
+}
+
+/** Path only, so errors and logs never carry the embed token. */
+function describe(path: string): string {
+  return `${SORO_API_BASE}/api/embed/<token>${path}`
+}
+
+async function fetchJson(
+  path: string,
+  tags: string[],
+  { allow404 }: { allow404: boolean }
+): Promise<unknown | null> {
+  let response: Response
+  try {
+    response = await fetch(embedUrl(path), { next: { revalidate: 3600, tags } })
+  } catch (cause) {
+    throw new SoroUpstreamError(`Soro request failed: ${describe(path)}`, { cause })
+  }
+  if (response.status === 404 && allow404) return null
+  if (!response.ok) {
+    throw new SoroUpstreamError(`Soro returned ${response.status}: ${describe(path)}`)
+  }
+  try {
+    return await response.json()
+  } catch (cause) {
+    throw new SoroUpstreamError(`Soro returned invalid JSON: ${describe(path)}`, { cause })
+  }
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null
+}
+
+function asArticle(value: unknown, path: string): SoroArticle {
+  if (
+    !isRecord(value) ||
+    typeof value.id !== 'string' ||
+    typeof value.slug !== 'string' ||
+    typeof value.title !== 'string'
+  ) {
+    throw new SoroUpstreamError(`Soro returned an unexpected article shape: ${describe(path)}`)
+  }
+  return {
+    id: value.id,
+    slug: value.slug,
+    title: value.title,
+    excerpt: typeof value.excerpt === 'string' ? value.excerpt : '',
+    content: typeof value.content === 'string' && value.content ? value.content : null,
+    date: typeof value.date === 'string' ? value.date : '',
+    isoDate: typeof value.isoDate === 'string' ? value.isoDate : '',
+    image: typeof value.image === 'string' ? value.image : '',
+  }
+}
+
+interface SoroListPage {
+  articles: SoroArticle[]
+  page: number
+  totalPages: number
+}
+
+async function fetchListPage(page: number): Promise<SoroListPage> {
+  const path = `/articles?page=${page}`
+  const data = await fetchJson(path, [SORO_ARTICLES_TAG], { allow404: false })
+  if (
+    !isRecord(data) ||
+    !Array.isArray(data.articles) ||
+    typeof data.totalPages !== 'number' ||
+    !Number.isFinite(data.totalPages)
+  ) {
+    throw new SoroUpstreamError(`Soro returned an unexpected list shape: ${describe(path)}`)
+  }
+  return {
+    articles: data.articles.map((a) => asArticle(a, path)),
+    page,
+    totalPages: data.totalPages,
   }
 }
 
 /**
- * Fetch the article list from the Soro embed script.
- * The script embeds SORO_ARTICLES as a JSON literal — we parse it out.
- * Cached for 1 hour on the CDN (ISR-compatible), tagged for on-demand purge.
+ * Fetch every article from Soro's paged list API
+ * (GET /api/embed/<token>/articles?page=N), deduped by slug, first-seen wins.
+ * Each page is cached for 1 hour and tagged for on-demand purge.
+ *
+ * Throws SoroUpstreamError on any failure. It never returns a partial list or
+ * an empty list for a failure, so an outage cannot be cached as "no posts".
  */
 export async function getSoroArticles(): Promise<SoroArticle[]> {
-  return fetchSoroArticles('default')
+  const first = await fetchListPage(1)
+  const lastPage = Math.min(first.totalPages, MAX_LIST_PAGES)
+  const rest = await Promise.all(
+    Array.from({ length: Math.max(lastPage - 1, 0) }, (_, i) => fetchListPage(i + 2))
+  )
+
+  const seen = new Set<string>()
+  const articles: SoroArticle[] = []
+  for (const page of [first, ...rest]) {
+    for (const article of page.articles) {
+      if (seen.has(article.slug)) continue
+      seen.add(article.slug)
+      articles.push(article)
+    }
+  }
+  return articles
 }
 
 /**
- * Resolve a single article by slug.
+ * Resolve a single article (metadata and body) by slug with
+ * GET /api/embed/<token>/articles/<slug>.
  *
- * Soro has no public slug endpoint — only the embed list + UUID content API.
- * If the long-lived list cache is stale and omits a newly published slug, we
- * refetch with cache: 'no-store' before treating it as missing. That stops the
- * index from linking to a slug whose page ISR-cached a 404 for up to 1h.
+ * Returns null only for a confirmed miss: a slug Soro cannot issue, or a 404
+ * from Soro. Any other failure throws SoroUpstreamError. Never uses
+ * cache: 'no-store', which would force an ISR page dynamic at request time.
  */
 export async function getSoroArticleBySlug(slug: string): Promise<SoroArticle | null> {
-  const cached = await fetchSoroArticles('default')
-  const fromCache = cached.find((a) => a.slug === slug)
-  if (fromCache) return fromCache
-
-  const fresh = await fetchSoroArticles('no-store')
-  return fresh.find((a) => a.slug === slug) ?? null
+  if (!SAFE_SLUG.test(slug)) return null
+  const path = `/articles/${encodeURIComponent(slug)}`
+  const data = await fetchJson(path, [SORO_ARTICLES_TAG, SORO_ARTICLE_CONTENT_TAG], {
+    allow404: true,
+  })
+  if (data === null) return null
+  return asArticle(data, path)
 }
 
 /**
  * Fetch full HTML content for a single article by its UUID.
  * Cached for 1 hour, tagged for on-demand purge.
+ * Null on a confirmed 404 or an empty body; throws SoroUpstreamError otherwise.
  */
 export async function getSoroArticleContent(articleId: string): Promise<string | null> {
-  try {
-    const data = await fetch(
-      `${SORO_API_BASE}/api/embed/${SORO_TOKEN}/article/${articleId}`,
-      {
-        next: {
-          revalidate: 3600,
-          tags: [SORO_ARTICLE_CONTENT_TAG, `${SORO_ARTICLE_CONTENT_TAG}:${articleId}`],
-        },
-      }
-    ).then((r) => r.json())
-    return data?.content ?? null
-  } catch {
-    return null
-  }
+  const data = await fetchJson(
+    `/article/${encodeURIComponent(articleId)}`,
+    [SORO_ARTICLE_CONTENT_TAG, `${SORO_ARTICLE_CONTENT_TAG}:${articleId}`],
+    { allow404: true }
+  )
+  if (!isRecord(data)) return null
+  return typeof data.content === 'string' && data.content ? data.content : null
 }

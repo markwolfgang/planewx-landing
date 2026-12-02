@@ -11,7 +11,7 @@ function LoginForm() {
   const router = useRouter()
   const searchParams = useSearchParams()
 
-  const next = searchParams.get("next") || "/brand"
+  const next = searchParams?.get("next") || "/brand"
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()

@@ -12,7 +12,7 @@ import { SiteFooter } from "@/components/shared/site-footer"
  * Keep overflow visible so position:sticky descendants are not clipped.
  */
 export function LearnChrome({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname()
+  const pathname = usePathname() ?? ""
   const rootRef = useRef<HTMLDivElement>(null)
   const isHub = pathname === "/learn"
   // /learn/[slug] stays max-w-3xl; deeper hubs (e.g. /learn/aviation-weather/taf) match 1120 content.

@@ -12,6 +12,8 @@ export default defineConfig({
       "lib/**/*.test.tsx",
       "components/**/*.test.ts",
       "components/**/*.test.tsx",
+      "app/blog/**/*.test.ts",
+      "app/blog/**/*.test.tsx",
       "app/learn/**/*.test.ts",
       "app/learn/**/*.test.tsx",
       "app/ga-customs/**/*.test.ts",
