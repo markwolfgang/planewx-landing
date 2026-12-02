@@ -43,7 +43,7 @@ export function LandingPageV3() {
   const [referralCode, setReferralCode] = useState<string | null>(null)
 
   useEffect(() => {
-    const refParam = searchParams.get("ref")
+    const refParam = searchParams?.get("ref")
     if (refParam) {
       const code = refParam.toUpperCase()
       try {
