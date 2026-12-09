@@ -1,3 +1,5 @@
+import { GIFT_FAQ, GIFT_PUBLIC, withGiftFaq } from "@/lib/gift-launch"
+
 // Last updated: 2026-08-17
 // Replica (sync 07:24 UTC): 2,066 active · 3,550,417 hrs · 70% IR · 194 jets · 153 types · 174 ATP · avg 1,909
 // Prod active pilots at write: 2,085
@@ -99,12 +101,14 @@ export function faqAnswerToPlainText(answer: FaqAnswer): string {
     .join(" ")
 }
 
-export const FAQS: {
+export type FaqItem = {
   q: string
   a: FaqAnswer
   /** When set, render the approved 5X5 disclosure after the answer, linked to /privacy. */
   fiveX5SeesNote?: boolean
-}[] = [
+}
+
+const BASE_FAQS: FaqItem[] = [
   {
     q: "How is PlaneWX different from my EFB or aviationweather.gov?",
     a: [
@@ -224,3 +228,6 @@ export const FAQS: {
     ],
   },
 ]
+
+/** Home FAQ list. The gift entry joins only when GIFT_PUBLIC is true (lib/gift-launch.ts). */
+export const FAQS: FaqItem[] = withGiftFaq<FaqItem>(BASE_FAQS, GIFT_FAQ, GIFT_PUBLIC)
