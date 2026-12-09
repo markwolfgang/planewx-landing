@@ -4,7 +4,7 @@
 import { cleanup, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it } from "vitest"
 
-import { GIFT_PUBLIC, GIFT_BUY_URL, GIFT_PRICING_LINK_LABEL, GIFT_FAQ, GIFT_TERMS_ITEMS, withGiftFaq } from "@/lib/gift-launch"
+import { GIFT_PUBLIC, GIFT_REFUND_WINDOW_DAYS, GIFT_BUY_URL, GIFT_PRICING_LINK_LABEL, GIFT_FAQ, GIFT_TERMS_ITEMS, withGiftFaq } from "@/lib/gift-launch"
 import { faqAnswerToPlainText } from "@/components/shared/landing-data"
 import { FAQS } from "@/components/shared/landing-data"
 import { GiftPlanLink, PricingSection } from "@/components/shared/pricing-section"
@@ -35,7 +35,7 @@ describe("gift-launch constants", () => {
     expect(plainText).toContain("never expire")
   })
 
-  it("faqAnswerToPlainText GIFT_FAQ contains href with GIFT_BUY_URL", () => {
+  it("GIFT_FAQ answer has a link segment to GIFT_BUY_URL", () => {
     const answer = GIFT_FAQ.a
     if (Array.isArray(answer)) {
       const flat = answer.flat()
@@ -44,6 +44,30 @@ describe("gift-launch constants", () => {
     } else {
       throw new Error("Expected GIFT_FAQ.a to be an array")
     }
+  })
+
+  it("refund window is the app's 30-day D4 window and drives the FAQ and Terms lines", () => {
+    expect(GIFT_REFUND_WINDOW_DAYS).toBe(30)
+    expect(faqAnswerToPlainText(GIFT_FAQ.a)).toContain(`within ${GIFT_REFUND_WINDOW_DAYS} days of purchase`)
+    expect(GIFT_TERMS_ITEMS.some((t) => t.includes(`within ${GIFT_REFUND_WINDOW_DAYS} days of purchase`))).toBe(true)
+  })
+
+  it("new pilots start with the 14-day Pro Plus trial before the gift year (matches the app redeem)", () => {
+    expect(faqAnswerToPlainText(GIFT_FAQ.a)).toContain(
+      "starts with the 14-day Pro Plus trial, and the gift year begins when the trial ends"
+    )
+    expect(GIFT_TERMS_ITEMS[1]).toContain(
+      "starts with the 14-day Pro Plus trial, and the gifted year begins when the trial ends"
+    )
+    const all = [faqAnswerToPlainText(GIFT_FAQ.a), ...GIFT_TERMS_ITEMS].join(" ")
+    expect(all).not.toContain("gifted plan when the code is redeemed")
+    expect(all).not.toContain("gets the gifted plan for a year")
+  })
+
+  it("Terms send pilots with a comp or other existing plan to support", () => {
+    expect(GIFT_TERMS_ITEMS).toContain(
+      "If your account already has a plan from PlaneWX through a comp or another route, contact support and we'll help with your gift."
+    )
   })
 
   it("withGiftFaq with isPublic=false returns base unchanged", () => {
