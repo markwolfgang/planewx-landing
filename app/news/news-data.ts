@@ -77,7 +77,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     body: `
 <h2>Now in Cursor</h2>
 <p>PlaneWX is now in the Cursor Marketplace. It joins Claude, Grok, ChatGPT, Gemini and Perplexity as an assistant you can link to your PlaneWX account, so you can ask about your flying in Cursor chat and get answers from your own PlaneWX data.</p>
-<p>The listing is at <a href="https://cursor.com/marketplace/cursor/planewx" target="_blank" rel="noopener noreferrer">cursor.com/marketplace/cursor/planewx</a>. Sign in to Cursor on that page to add the plugin, or type <code>/add-plugin planewx</code> in Cursor chat. You can also open Cursor Settings, then Plugins, search for PlaneWX and click Install. The plugin needs Cursor 3.13 or later. When Cursor asks, sign in to PlaneWX and choose Allow on the consent screen. Tick Also allow building briefings if you want scored runs. There is no API key or client ID to set up.</p>
+<p>The listing is at <a href="https://cursor.com/marketplace/cursor/planewx" target="_blank" rel="noopener noreferrer">cursor.com/marketplace/cursor/planewx</a>. Sign in to Cursor on that page to add the plugin, or type <code>/add-plugin planewx</code> in Cursor chat. You can also open Cursor Settings, then Plugins, search for PlaneWX and click Install. The plugin needs Cursor 3.13 or later. When Cursor asks, sign in to PlaneWX, tick Also allow building briefings if you want scored runs, then choose Allow on the consent screen. There is no API key or client ID to set up.</p>
 <p>When you connect, the assistant can read your profile, aircraft, personal minimums, saved trips, Self Debriefs (including private notes, in trimmed form) and FRATs. Only connect assistants you trust. You can disconnect anytime in PlaneWX account settings.</p>
 
 <h2>What you can ask</h2>
@@ -95,7 +95,7 @@ export const NEWS_ITEMS: NewsItem[] = [
 
 <h2>Who can use it</h2>
 <p>The AI assistant connector is a Pro Plus Labs feature, and Pro Plus trials include it. Turn it on first under Profile, Preferences, PlaneWX Labs (the switch is labeled AI assistant connector).</p>
-<p>Full steps for every assistant are in Help: <a href="https://app.planewx.ai/help/connect-ai-assistant">Connect PlaneWX to your AI assistant</a>.</p>
+<p>Full steps for every assistant are in Help: <a href="https://app.planewx.ai/help/connect-ai-assistant#cursor">Connect PlaneWX to your AI assistant</a>.</p>
 
 <p>Best Regards,<br/>Mark</p>
 `,

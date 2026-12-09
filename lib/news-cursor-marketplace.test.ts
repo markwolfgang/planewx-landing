@@ -15,10 +15,12 @@ describe("Cursor Marketplace news post", () => {
   it("links the listing and the help page with the verified install command", () => {
     const body = getNewsItem(SLUG)!.body
     expect(body).toContain('href="https://cursor.com/marketplace/cursor/planewx"')
-    expect(body).toContain('href="https://app.planewx.ai/help/connect-ai-assistant"')
+    expect(body).toContain('href="https://app.planewx.ai/help/connect-ai-assistant#cursor"')
     expect(body).toContain("<code>/add-plugin planewx</code>")
     expect(body).toContain("is a Pro Plus Labs feature, and Pro Plus trials include it.")
-    expect(body).toContain("choose Allow on the consent screen")
+    expect(body).toContain(
+      "sign in to PlaneWX, tick Also allow building briefings if you want scored runs, then choose Allow on the consent screen.",
+    )
   })
 
   it("follows the copy rules", () => {
