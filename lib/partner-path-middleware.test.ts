@@ -52,4 +52,9 @@ describe("partner short links in middleware", () => {
     const { rewrite } = run("https://www.planewx.ai/flightchop")
     expect(rewrite).toBeNull()
   })
+
+  it("does not rewrite the dedicated EAA member page or the static /eaa kit", () => {
+    expect(run("https://www.planewx.ai/eaa-members").rewrite).toBeNull()
+    expect(run("https://www.planewx.ai/eaa").rewrite).toBeNull()
+  })
 })
