@@ -38,6 +38,9 @@ describe("/eaa-members", () => {
 
     const text = screen.getByRole("main").textContent ?? ""
     expect(text.toLowerCase()).not.toMatch(/14-day|trial|credit card/)
+    expect(text).not.toMatch(/go\/no-go/i)
+    expect(screen.getAllByText("You make the GO / NO-GO call.").length).toBe(1)
+    expect(text).toContain("You make the GO / NO-GO call.")
     expect(text).not.toMatch(/[—–]/)
     expect(text).not.toMatch(/\$47\.99|\$95\.20|\$199\.20/)
   })

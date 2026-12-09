@@ -142,6 +142,9 @@ export default function EaaMembersPage() {
             >
               {EAA_MEMBER_DESCRIPTION}
             </p>
+            <p className="text-base sm:text-lg font-semibold text-sky-400">
+              You make the GO / NO-GO call.
+            </p>
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
@@ -246,7 +249,7 @@ export default function EaaMembersPage() {
           </ul>
           <p className="text-xs text-white/40 leading-relaxed max-w-3xl">
             New paid subscribers only. If you are on the free plan, upgrade to any annual plan
-            and use EAA20 on that first paid year. You make the go/no-go call.
+            and use EAA20 on that first paid year. You make the GO / NO-GO call.
           </p>
         </section>
 

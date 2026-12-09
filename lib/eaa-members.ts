@@ -30,7 +30,7 @@ export const EAA_MEMBER_CANONICAL_URL = "https://www.planewx.ai/eaa-members"
 
 /** Visible description. Keep in sync with the hero paragraph. */
 export const EAA_MEMBER_DESCRIPTION =
-  "PlaneWX: Fly like it's your job. Mark Wolfgang created PlaneWX to help general aviation pilots make safer, more confident go/no-go decisions. It's a safety-minded, professional-grade tool that builds professional habits on every flight: plan weather up to 14 days out, check your readiness with a built-in risk assessment, and debrief after you land."
+  "PlaneWX: Fly like it's your job. Mark Wolfgang created PlaneWX to help general aviation pilots make safer, more confident GO / NO-GO decisions. It's a safety-minded, professional-grade tool that builds professional habits on every flight: plan weather up to 14 days out, check your readiness with a built-in risk assessment, and debrief after you land."
 
 export function buildEaaMemberSignupUrl(): string {
   return buildAppSignupUrl({

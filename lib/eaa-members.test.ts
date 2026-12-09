@@ -26,6 +26,8 @@ describe("EAA member campaign", () => {
     expect(EAA_MEMBER_DESCRIPTION).toContain("14 days out")
     expect(EAA_MEMBER_DESCRIPTION.toLowerCase()).not.toMatch(/14-day|trial|credit card/)
     expect(EAA_MEMBER_DESCRIPTION).not.toMatch(/[—–]/)
+    expect(EAA_MEMBER_DESCRIPTION).toContain("GO / NO-GO")
+    expect(EAA_MEMBER_DESCRIPTION).not.toMatch(/go\/no-go/i)
   })
 
   it("registers /eaa-members on the sitemap and keeps it off partner short links", () => {
