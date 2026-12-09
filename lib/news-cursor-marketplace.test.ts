@@ -17,6 +17,7 @@ describe("Cursor Marketplace news post", () => {
     expect(body).toContain('href="https://cursor.com/marketplace/cursor/planewx"')
     expect(body).toContain('href="https://app.planewx.ai/help/connect-ai-assistant#cursor"')
     expect(body).toContain("<code>/add-plugin planewx</code>")
+    expect(body).not.toContain("Cursor Settings")
     expect(body).toContain("is a Pro Plus Labs feature, and Pro Plus trials include it.")
     expect(body).toContain(
       "sign in to PlaneWX, tick Also allow building briefings if you want scored runs, then choose Allow on the consent screen.",
