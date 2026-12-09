@@ -26,6 +26,8 @@ export const PARTNER_PATH_CODES: Record<string, string> = {
  */
 export const RESERVED_PARTNER_PATH_SLUGS = new Set([
   "about",
+  // Dedicated EAA member landing. Not a homepage short link.
+  "eaa-members",
   "apps",
   "osh",
   "brand",

@@ -54,6 +54,9 @@ describe("pricing-section two-year offer removal", () => {
       expect(text).not.toMatch(/\$498/)
       expect(text).not.toMatch(/\$120\b/)
       expect(text).not.toMatch(/\$238/)
+      expect(text).toContain("or $59.99/yr (save $36 vs monthly)")
+      expect(text).toContain("$249")
+      expect(text).toContain("$119")
 
       const expectedHref = `${APP_ORIGIN}${APP_SIGN_UP_PATH}?lp=${encodeURIComponent(variant)}`
       const trialLinks = screen.getAllByRole("link", {
@@ -86,7 +89,7 @@ describe("pricing-section Pro Plus AI Connector", () => {
     )
     expect(src).toContain('helpPath: "/help/connect-ai-assistant"')
     expect(src).not.toMatch(/coming soon/i)
-    expect(src).toContain("or $59.99/yr (save $36 vs monthly)")
+    expect(src).toContain("PLAN_PRICES.casual.orAnnualLine")
     expect(src).not.toMatch(/go or no-go|GO\/NO-GO|go\/no-go/i)
 
     const plusBulletsStart = src.indexOf("const PLUS_BULLETS")

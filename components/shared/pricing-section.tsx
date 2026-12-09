@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react"
 import { Check, Crown, Plane, Shield } from "lucide-react"
 import { FiveX5SeesNote } from "@/components/shared/five-x-five-sees-note"
 import { APP_ORIGIN, buildAppSignupUrlWithLp } from "@/lib/app-signup-url"
+import { PLAN_PRICES } from "@/lib/plan-prices"
 
 const APP_HELP = APP_ORIGIN
 
@@ -227,18 +228,18 @@ export function PricingSection({ variant }: { variant: string }) {
               {plusPlan === "annual" ? (
                 <>
                   <div className="mb-1">
-                    <span className="text-3xl font-bold">$249</span>
+                    <span className="text-3xl font-bold">{PLAN_PRICES.proPlus.annualLabel}</span>
                     <span className="text-white/40 ml-1">/year</span>
                   </div>
-                  <p className="text-xs text-white/40 mb-1">$20.75/mo effective (save $111 vs monthly)</p>
+                  <p className="text-xs text-white/40 mb-1">{PLAN_PRICES.proPlus.effectiveWithSavings}</p>
                 </>
               ) : (
                 <>
                   <div className="mb-1">
-                    <span className="text-3xl font-bold">$29.99</span>
+                    <span className="text-3xl font-bold">{PLAN_PRICES.proPlus.monthlyLabel}</span>
                     <span className="text-white/40 ml-1">/month</span>
                   </div>
-                  <p className="text-xs text-white/40 mb-1">or $249/year (save $111 vs monthly)</p>
+                  <p className="text-xs text-white/40 mb-1">{PLAN_PRICES.proPlus.orAnnualLine}</p>
                 </>
               )}
               <p className="text-xs text-white/40 mb-4">
@@ -276,7 +277,11 @@ export function PricingSection({ variant }: { variant: string }) {
                 Start Free 14-Day Trial
               </TrialLink>
               <AutoRenewNote
-                priceShown={plusPlan === "annual" ? "$249/yr" : "$29.99/mo"}
+                priceShown={
+                  plusPlan === "annual"
+                    ? PLAN_PRICES.proPlus.renewAnnualLabel
+                    : PLAN_PRICES.proPlus.renewMonthlyLabel
+                }
                 className="text-xs text-white/40 leading-relaxed mt-2"
               />
             </div>
@@ -339,18 +344,18 @@ export function PricingSection({ variant }: { variant: string }) {
               </p>
             </div>
             <div className="mb-1">
-              <span className="text-4xl font-bold">$7.99</span>
+              <span className="text-4xl font-bold">{PLAN_PRICES.casual.monthlyLabel}</span>
               <span className="text-white/30 ml-1">/month</span>
             </div>
-            <p className="text-xs text-white/40 mb-1">or $59.99/yr (save $36 vs monthly)</p>
-            <p className="text-xs text-teal-400 mb-5">$5.00/mo effective</p>
+            <p className="text-xs text-white/40 mb-1">{PLAN_PRICES.casual.orAnnualLine}</p>
+            <p className="text-xs text-teal-400 mb-5">{PLAN_PRICES.casual.effectiveMonthly}</p>
             <TrialLink
               href={appUrl}
               className="block text-center py-3 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-white font-semibold transition-colors text-sm"
             >
               Start Free 14-Day Trial
             </TrialLink>
-            <AutoRenewNote priceShown="$7.99/mo or $59.99/yr" />
+            <AutoRenewNote priceShown={PLAN_PRICES.casual.renewLabel} />
             <ul className="space-y-3 text-sm flex-1">
               {[
                 ["5", " monitored with auto-updates"],
@@ -386,7 +391,7 @@ export function PricingSection({ variant }: { variant: string }) {
               </p>
             </div>
             <div className="mb-6">
-              <span className="text-4xl font-bold">$14.99</span>
+              <span className="text-4xl font-bold">{PLAN_PRICES.pro.monthlyLabel}</span>
               <span className="text-white/30 ml-1">/month</span>
             </div>
             <TrialLink
@@ -395,7 +400,7 @@ export function PricingSection({ variant }: { variant: string }) {
             >
               Start Free 14-Day Trial
             </TrialLink>
-            <AutoRenewNote priceShown="$14.99/mo" />
+            <AutoRenewNote priceShown={PLAN_PRICES.pro.renewLabel} />
             <ul className="space-y-3 text-sm flex-1">
               {[
                 ["10", " monitored with auto-updates"],
@@ -431,23 +436,23 @@ export function PricingSection({ variant }: { variant: string }) {
                 </div>
                 <h3 className="text-xl font-bold">Pro Annual</h3>
                 <span className="ml-auto text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-900/40 text-emerald-300">
-                  4 months free
+                  {PLAN_PRICES.pro.annualBadge}
                 </span>
               </div>
-              <p className="text-sm text-white/40">Best value (save $60.88 vs monthly)</p>
+              <p className="text-sm text-white/40">{PLAN_PRICES.pro.bestValueLine}</p>
             </div>
             <div className="mb-1">
-              <span className="text-4xl font-bold">$119</span>
+              <span className="text-4xl font-bold">{PLAN_PRICES.pro.annualLabel}</span>
               <span className="text-white/30 ml-1">/year</span>
             </div>
-            <p className="text-xs text-white/40 mb-5">$9.92/mo effective</p>
+            <p className="text-xs text-white/40 mb-5">{PLAN_PRICES.pro.effectiveMonthly}</p>
             <TrialLink
               href={appUrl}
               className="block text-center py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-white font-semibold transition-colors text-sm"
             >
               Start Free 14-Day Trial
             </TrialLink>
-            <AutoRenewNote priceShown="$119/yr" />
+            <AutoRenewNote priceShown={PLAN_PRICES.pro.annualRenewLabel} />
             <ul className="space-y-3 text-sm flex-1">
               <li className="flex items-center gap-2.5">
                 <Check className="h-4 w-4 text-emerald-400 shrink-0" />
@@ -474,7 +479,7 @@ export function PricingSection({ variant }: { variant: string }) {
               <li className="flex items-center gap-2.5">
                 <Check className="h-4 w-4 text-emerald-400 shrink-0" />
                 <span className="text-white/70">
-                  Save <strong>$60.88</strong> per year
+                  Save <strong>{PLAN_PRICES.pro.savingsVsMonthly}</strong> per year
                 </span>
               </li>
               <li className="flex items-center gap-2.5">
