@@ -4,6 +4,7 @@ import { useRef, useState } from "react"
 import { Check, Copy } from "lucide-react"
 import { EAA_MEMBER_PROMO_CODE } from "@/lib/eaa-members"
 
+const COPY_COPIED = "Code copied"
 const COPY_FAILED = "Couldn't copy. Select EAA20 and copy it by hand."
 
 export function EaaPromoCode({
@@ -63,7 +64,7 @@ export function EaaPromoCode({
           data-testid="eaa-promo-copy-status"
           className={status === "failed" ? "mt-2 text-sm text-amber-200" : "sr-only"}
         >
-          {status === "failed" ? COPY_FAILED : ""}
+          {status === "copied" ? COPY_COPIED : status === "failed" ? COPY_FAILED : ""}
         </p>
       </div>
       <button

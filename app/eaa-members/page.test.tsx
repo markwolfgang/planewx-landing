@@ -72,7 +72,11 @@ describe("/eaa-members", () => {
     })
     expect(screen.getByRole("button", { name: "Code copied" })).toBeTruthy()
     expect(screen.getByText("Copied")).toBeTruthy()
-    for (const region of screen.getAllByTestId("eaa-promo-copy-status")) {
+    const regions = screen.getAllByTestId("eaa-promo-copy-status")
+    expect(regions[0].getAttribute("role")).toBe("status")
+    expect(regions[0].getAttribute("aria-live")).toBe("polite")
+    expect(regions[0].textContent).toBe("Code copied")
+    for (const region of regions.slice(1)) {
       expect(region.getAttribute("role")).toBe("status")
       expect(region.getAttribute("aria-live")).toBe("polite")
       expect(region.textContent).toBe("")
