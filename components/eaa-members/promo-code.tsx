@@ -1,0 +1,62 @@
+"use client"
+
+import { useState } from "react"
+import { Check, Copy } from "lucide-react"
+import { EAA_MEMBER_PROMO_CODE } from "@/lib/eaa-members"
+
+export function EaaPromoCode({
+  prominent = false,
+}: {
+  prominent?: boolean
+}) {
+  const [copied, setCopied] = useState(false)
+
+  async function copyCode() {
+    try {
+      await navigator.clipboard.writeText(EAA_MEMBER_PROMO_CODE)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2000)
+    } catch {
+      setCopied(false)
+    }
+  }
+
+  return (
+    <div
+      className={
+        prominent
+          ? "flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 rounded-2xl border border-emerald-400/30 bg-emerald-500/10 p-5 sm:p-6"
+          : "flex flex-col sm:flex-row sm:items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-4"
+      }
+    >
+      <div className="min-w-0">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-300/90">
+          Member code
+        </p>
+        <p
+          className={
+            prominent
+              ? "mt-1 font-mono text-4xl sm:text-5xl font-bold tracking-wide text-white"
+              : "mt-1 font-mono text-2xl font-bold tracking-wide text-white"
+          }
+          data-testid="eaa-promo-code"
+        >
+          {EAA_MEMBER_PROMO_CODE}
+        </p>
+      </div>
+      <button
+        type="button"
+        onClick={copyCode}
+        aria-label={copied ? "Code copied" : "Copy code EAA20"}
+        className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-500 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-400 transition-colors sm:ml-auto shrink-0"
+      >
+        {copied ? (
+          <Check className="h-4 w-4" aria-hidden />
+        ) : (
+          <Copy className="h-4 w-4" aria-hidden />
+        )}
+        {copied ? "Copied" : "Copy"}
+      </button>
+    </div>
+  )
+}
