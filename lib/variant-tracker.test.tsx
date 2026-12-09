@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  */
-import { cleanup, render } from "@testing-library/react"
+import { cleanup, render, waitFor } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { VariantTracker } from "@/components/shared/variant-tracker"
 import { applyTrackingTransition } from "@/components/tracking-scripts"
@@ -108,5 +108,30 @@ describe("landing_variant_view gtag-ready queue", () => {
     expect(eventIdx).toBeGreaterThan(configIdx)
     expect(events).toContain("ready")
     void META_READY_EVENT
+  })
+})
+
+describe("pinned campaign code", () => {
+  afterEach(() => {
+    cleanup()
+    sessionStorage.clear()
+    localStorage.clear()
+    vi.unstubAllGlobals()
+  })
+
+  it("records defaultCode even when the URL carries a different ref", async () => {
+    window.history.replaceState({}, "", "/eaa-members?ref=EAA")
+    const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 200 }))
+    vi.stubGlobal("fetch", fetchMock)
+
+    render(<VariantTracker variant="eaaweb" defaultCode="EAA-WEB" pinCode />)
+
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalled()
+    })
+    expect(localStorage.getItem("planewx_referral")).toBe("EAA-WEB")
+    const init = fetchMock.mock.calls[0][1] as RequestInit
+    expect(JSON.parse(String(init.body))).toEqual({ code: "EAA-WEB", lp: "eaaweb" })
+    expect(fetchMock.mock.calls[0][0]).toBe("/api/campaign-visit")
   })
 })

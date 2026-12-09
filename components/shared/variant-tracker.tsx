@@ -24,16 +24,23 @@ declare global {
 export function VariantTracker({
   variant,
   defaultCode,
+  pinCode = false,
 }: {
   variant: string
   defaultCode?: string
+  /**
+   * When true, always record defaultCode. A ?ref= on the URL does not override it.
+   * Dedicated pages use this when only one campaign_codes row is valid.
+   */
+  pinCode?: boolean
 }) {
   useEffect(() => {
     const refParam = new URLSearchParams(window.location.search).get("ref")
     const pathCode = partnerCodeFromPathname(window.location.pathname)
-    const code =
-      (refParam?.trim() || pathCode || defaultCode || "").trim().toUpperCase() ||
-      null
+    const resolved = pinCode
+      ? defaultCode
+      : refParam?.trim() || pathCode || defaultCode
+    const code = (resolved || "").trim().toUpperCase() || null
 
     if (code) {
       try {
@@ -85,7 +92,7 @@ export function VariantTracker({
       window.removeEventListener(GTAG_READY_EVENT, fireGaVariantView)
       window.removeEventListener(META_READY_EVENT, fireMetaVariantView)
     }
-  }, [variant, defaultCode])
+  }, [variant, defaultCode, pinCode])
 
   return null
 }
