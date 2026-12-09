@@ -71,5 +71,23 @@ describe("/eaa-members", () => {
       expect(writeText).toHaveBeenCalledWith("EAA20")
     })
     expect(screen.getByRole("button", { name: "Code copied" })).toBeTruthy()
+    expect(screen.queryByRole("alert")).toBeNull()
+  })
+
+  it("tells the visitor to copy EAA20 when the clipboard write fails", async () => {
+    const writeText = vi.fn().mockRejectedValue(new Error("denied"))
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    })
+
+    render(<EaaMembersPage />)
+    fireEvent.click(screen.getAllByRole("button", { name: "Copy code EAA20" })[0])
+
+    expect(
+      await screen.findByRole("alert"),
+    ).toHaveProperty("textContent", "Could not copy. Select EAA20 and copy it.")
+    expect(screen.queryByRole("button", { name: "Code copied" })).toBeNull()
+    expect(screen.getByRole("button", { name: "Could not copy code EAA20" })).toBeTruthy()
   })
 })

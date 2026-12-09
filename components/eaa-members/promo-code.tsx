@@ -1,23 +1,35 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { Check, Copy } from "lucide-react"
 import { EAA_MEMBER_PROMO_CODE } from "@/lib/eaa-members"
+
+const COPY_FAILED =
+  "Could not copy. Select EAA20 and copy it."
 
 export function EaaPromoCode({
   prominent = false,
 }: {
   prominent?: boolean
 }) {
-  const [copied, setCopied] = useState(false)
+  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle")
+  const resetTimer = useRef<number | null>(null)
+
+  function clearResetTimer() {
+    if (resetTimer.current !== null) {
+      window.clearTimeout(resetTimer.current)
+      resetTimer.current = null
+    }
+  }
 
   async function copyCode() {
+    clearResetTimer()
     try {
       await navigator.clipboard.writeText(EAA_MEMBER_PROMO_CODE)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2000)
+      setStatus("copied")
+      resetTimer.current = window.setTimeout(() => setStatus("idle"), 2000)
     } catch {
-      setCopied(false)
+      setStatus("failed")
     }
   }
 
@@ -43,19 +55,30 @@ export function EaaPromoCode({
         >
           {EAA_MEMBER_PROMO_CODE}
         </p>
+        {status === "failed" ? (
+          <p role="alert" className="mt-2 text-sm text-amber-200">
+            {COPY_FAILED}
+          </p>
+        ) : null}
       </div>
       <button
         type="button"
         onClick={copyCode}
-        aria-label={copied ? "Code copied" : "Copy code EAA20"}
+        aria-label={
+          status === "copied"
+            ? "Code copied"
+            : status === "failed"
+              ? "Could not copy code EAA20"
+              : "Copy code EAA20"
+        }
         className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-500 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-400 transition-colors sm:ml-auto shrink-0"
       >
-        {copied ? (
+        {status === "copied" ? (
           <Check className="h-4 w-4" aria-hidden />
         ) : (
           <Copy className="h-4 w-4" aria-hidden />
         )}
-        {copied ? "Copied" : "Copy"}
+        {status === "copied" ? "Copied" : "Copy"}
       </button>
     </div>
   )
