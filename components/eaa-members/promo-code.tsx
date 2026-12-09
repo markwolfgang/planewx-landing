@@ -4,8 +4,7 @@ import { useRef, useState } from "react"
 import { Check, Copy } from "lucide-react"
 import { EAA_MEMBER_PROMO_CODE } from "@/lib/eaa-members"
 
-const COPY_FAILED =
-  "Could not copy. Select EAA20 and copy it."
+const COPY_FAILED = "Couldn't copy. Select EAA20 and copy it by hand."
 
 export function EaaPromoCode({
   prominent = false,
@@ -25,6 +24,9 @@ export function EaaPromoCode({
   async function copyCode() {
     clearResetTimer()
     try {
+      if (typeof navigator === "undefined" || !navigator.clipboard?.writeText) {
+        throw new Error("Clipboard API unavailable")
+      }
       await navigator.clipboard.writeText(EAA_MEMBER_PROMO_CODE)
       setStatus("copied")
       resetTimer.current = window.setTimeout(() => setStatus("idle"), 2000)
@@ -55,11 +57,14 @@ export function EaaPromoCode({
         >
           {EAA_MEMBER_PROMO_CODE}
         </p>
-        {status === "failed" ? (
-          <p role="alert" className="mt-2 text-sm text-amber-200">
-            {COPY_FAILED}
-          </p>
-        ) : null}
+        <p
+          role="status"
+          aria-live="polite"
+          data-testid="eaa-promo-copy-status"
+          className={status === "failed" ? "mt-2 text-sm text-amber-200" : "sr-only"}
+        >
+          {status === "failed" ? COPY_FAILED : ""}
+        </p>
       </div>
       <button
         type="button"

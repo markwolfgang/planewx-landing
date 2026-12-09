@@ -71,7 +71,12 @@ describe("/eaa-members", () => {
       expect(writeText).toHaveBeenCalledWith("EAA20")
     })
     expect(screen.getByRole("button", { name: "Code copied" })).toBeTruthy()
-    expect(screen.queryByRole("alert")).toBeNull()
+    expect(screen.getByText("Copied")).toBeTruthy()
+    for (const region of screen.getAllByTestId("eaa-promo-copy-status")) {
+      expect(region.getAttribute("role")).toBe("status")
+      expect(region.getAttribute("aria-live")).toBe("polite")
+      expect(region.textContent).toBe("")
+    }
   })
 
   it("tells the visitor to copy EAA20 when the clipboard write fails", async () => {
@@ -84,10 +89,32 @@ describe("/eaa-members", () => {
     render(<EaaMembersPage />)
     fireEvent.click(screen.getAllByRole("button", { name: "Copy code EAA20" })[0])
 
-    expect(
-      await screen.findByRole("alert"),
-    ).toHaveProperty("textContent", "Could not copy. Select EAA20 and copy it.")
+    await waitFor(() => {
+      expect(screen.getAllByTestId("eaa-promo-copy-status")[0].textContent).toBe(
+        "Couldn't copy. Select EAA20 and copy it by hand.",
+      )
+    })
+    const region = screen.getAllByTestId("eaa-promo-copy-status")[0]
+    expect(region.getAttribute("role")).toBe("status")
+    expect(region.getAttribute("aria-live")).toBe("polite")
     expect(screen.queryByRole("button", { name: "Code copied" })).toBeNull()
     expect(screen.getByRole("button", { name: "Could not copy code EAA20" })).toBeTruthy()
+  })
+
+  it("shows the copy failure message when the clipboard API is missing", async () => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: undefined,
+    })
+
+    render(<EaaMembersPage />)
+    fireEvent.click(screen.getAllByRole("button", { name: "Copy code EAA20" })[0])
+
+    await waitFor(() => {
+      expect(screen.getAllByTestId("eaa-promo-copy-status")[0].textContent).toBe(
+        "Couldn't copy. Select EAA20 and copy it by hand.",
+      )
+    })
+    expect(screen.queryByRole("button", { name: "Code copied" })).toBeNull()
   })
 })
