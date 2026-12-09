@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react"
 import { Check, Crown, Plane, Shield } from "lucide-react"
 import { FiveX5SeesNote } from "@/components/shared/five-x-five-sees-note"
 import { APP_ORIGIN, buildAppSignupUrlWithLp } from "@/lib/app-signup-url"
+import { GIFT_BUY_URL, GIFT_PRICING_LINK_LABEL, GIFT_PUBLIC } from "@/lib/gift-launch"
 
 const APP_HELP = APP_ORIGIN
 
@@ -489,8 +490,23 @@ export function PricingSection({ variant }: { variant: string }) {
           All plans include WX Score, PAVE Risk Assessment, Synoptic Intelligence™, Self Debrief,
           mentor broadcast, and 14-day planning.
         </p>
+        <GiftPlanLink />
       </div>
     </section>
   )
 }
 
+/** Link to the app's gift buy page. Renders nothing until GIFT_PUBLIC is true (lib/gift-launch.ts). */
+export function GiftPlanLink({ show = GIFT_PUBLIC }: { show?: boolean }) {
+  if (!show) return null
+  return (
+    <p className="text-center text-sm mt-4">
+      <a
+        href={GIFT_BUY_URL}
+        className="text-amber-300 hover:text-amber-200 underline underline-offset-2"
+      >
+        {GIFT_PRICING_LINK_LABEL}
+      </a>
+    </p>
+  )
+}
