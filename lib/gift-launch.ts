@@ -41,7 +41,7 @@ export const GIFT_FAQ: { q: string; a: FaqAnswer } = {
       ".",
     ],
     [
-      "A pilot who is new to PlaneWX starts with the 14-day Pro Plus trial, and the gift year begins when the trial ends. A pilot who already subscribes gets the gift as account credit toward their plan. If you pay for PlaneWX through the App Store, contact support to use a gift code.",
+      "A pilot who is new to PlaneWX starts with the 14-day Pro Plus trial, and the gifted year begins when the trial ends. A pilot who already subscribes gets the gift as account credit toward their plan. If you pay for PlaneWX through the App Store, contact support to use a gift code.",
     ],
     [
       `A gift can be refunded within ${GIFT_REFUND_WINDOW_DAYS} days of purchase if the code hasn't been redeemed. Unused gift codes never expire.`,
