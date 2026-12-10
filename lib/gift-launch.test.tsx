@@ -52,14 +52,15 @@ describe("gift-launch constants", () => {
     expect(GIFT_TERMS_ITEMS.some((t) => t.includes(`within ${GIFT_REFUND_WINDOW_DAYS} days of purchase`))).toBe(true)
   })
 
-  it("new pilots start with the 14-day Pro Plus trial before the gift year (matches the app redeem)", () => {
+  it("new pilots start with the 14-day Pro Plus trial before the gifted year (matches the app redeem)", () => {
     expect(faqAnswerToPlainText(GIFT_FAQ.a)).toContain(
-      "starts with the 14-day Pro Plus trial, and the gift year begins when the trial ends"
+      "starts with the 14-day Pro Plus trial, and the gifted year begins when the trial ends"
     )
     expect(GIFT_TERMS_ITEMS[1]).toContain(
       "starts with the 14-day Pro Plus trial, and the gifted year begins when the trial ends"
     )
     const all = [faqAnswerToPlainText(GIFT_FAQ.a), ...GIFT_TERMS_ITEMS].join(" ")
+    expect(all).not.toMatch(/\bgift year\b/)
     expect(all).not.toContain("gifted plan when the code is redeemed")
     expect(all).not.toContain("gets the gifted plan for a year")
   })
