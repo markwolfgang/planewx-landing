@@ -7,6 +7,7 @@ Do not invent numbers. Re-verify every stat at write time.
 
 | Slug | Date | Notes |
 |---|---|---|
+| `planewx-in-cursor-marketplace` | Dec 9, 2026 | **Draft (`draft: true`)**: off `/news`, `/news?embed=1` and `/sitemap.xml`; direct URL renders with noindex. PlaneWX in the Cursor Marketplace (listing + `/add-plugin planewx`), links Help `/help/connect-ai-assistant`. Flip `draft` to `false` only on Mark's go. At publish: set `date` / `isoDate` to the publish day and move the item into newest-first position in `NEWS_ITEMS` (`getPublishedNewsItems()` keeps array order and `/news` renders it), and confirm the app Help page has the `#cursor` section live (app PR #3870). When `draft` flips to `false`, update `lib/news-cursor-marketplace.test.ts` in the same change so it requires published status (`draft` falsy) and inclusion in `getPublishedNewsItems()`; until then it keeps the draft guard. |
 | `caa-fuel-provider-partner` | Nov 7, 2026 | CAA first fuel provider partner press release. Quote-clean + Mark 5:06/5:07 sentence edits. Newest on `/news` and `/news?embed=1` (in-app News drawer). |
 | `planewx-connects-to-perplexity` | Oct 20, 2026 | On `main` / prior newest. |
 | `new-beta-planewx-in-claude-and-grok` | Oct 9, 2026 | MCP connector beta (Claude, Grok), Pro Plus Labs. Two Shorts as 9:16 nocookie iframes. Help `/help/connect-ai-assistant` is admin-only until launch; merge with launch. Mismatch-report tool omitted (admin-only). |
