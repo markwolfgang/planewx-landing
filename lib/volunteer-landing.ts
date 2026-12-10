@@ -45,6 +45,16 @@ export function getVolunteerAppBaseUrl(): string {
 }
 
 /**
+ * App Profile, Subscription tab, where a pilot who already has an account adds
+ * the volunteer call sign (Volunteer call sign card, web only). Same deep link
+ * the app uses after checkout; a signed-out pilot goes to login first and comes
+ * back here. Production only, like the signup link.
+ */
+export function volunteerExistingAccountProfileUrl(): string {
+  return `${getVolunteerAppBaseUrl()}/?view=profile&tab=subscription`
+}
+
+/**
  * True only when Vercel reports production.
  * Preview and local (VERCEL_ENV unset or "preview" / "development") must not
  * link to signup or write volunteer attribution data. Relies on Vercel setting
