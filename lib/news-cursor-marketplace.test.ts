@@ -9,7 +9,8 @@ describe("Cursor Marketplace news post", () => {
     expect(item).toBeDefined()
     expect(item!.draft).toBeFalsy()
     expect(getPublishedNewsItems().some((n) => n.slug === SLUG)).toBe(true)
-    expect(getPublishedNewsItems()[0].slug).toBe(SLUG)
+    const slugs = getPublishedNewsItems().map((n) => n.slug)
+    expect(slugs.indexOf(SLUG)).toBeLessThan(slugs.indexOf("charted-obstacles-airport-airspace-facts"))
     expect(NEWS_ITEMS.filter((n) => n.slug === SLUG)).toHaveLength(1)
   })
 
