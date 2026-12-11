@@ -20,6 +20,7 @@ export default defineConfig({
       "app/ga-customs/**/*.test.ts",
       "app/boldface/**/*.test.tsx",
       "app/eaa-members/**/*.test.tsx",
+      "app/flyer-members/**/*.test.tsx",
     ],
   },
   resolve: {
