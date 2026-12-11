@@ -4,11 +4,12 @@ import { NEWS_ITEMS, getNewsItem, getPublishedNewsItems } from "@/app/news/news-
 const SLUG = "planewx-in-cursor-marketplace"
 
 describe("Cursor Marketplace news post", () => {
-  it("is in NEWS_ITEMS but stays a draft, off the public list and sitemap helper", () => {
+  it("is published, on the public list and sitemap helper", () => {
     const item = getNewsItem(SLUG)
     expect(item).toBeDefined()
-    expect(item!.draft).toBe(true)
-    expect(getPublishedNewsItems().some((n) => n.slug === SLUG)).toBe(false)
+    expect(item!.draft).toBeFalsy()
+    expect(getPublishedNewsItems().some((n) => n.slug === SLUG)).toBe(true)
+    expect(getPublishedNewsItems()[0].slug).toBe(SLUG)
     expect(NEWS_ITEMS.filter((n) => n.slug === SLUG)).toHaveLength(1)
   })
 

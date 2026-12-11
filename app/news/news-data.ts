@@ -72,8 +72,7 @@ export const NEWS_ITEMS: NewsItem[] = [
       "Add PlaneWX to Cursor from the Cursor Marketplace and ask about your trips, briefings and WX Scores right in Cursor chat.",
     date: "December 9, 2026",
     isoDate: "2026-12-09",
-    // Unpublished until Mark's go. Flip to false (and set the publish date) to list it.
-    draft: true,
+    draft: false,
     body: `
 <h2>Now in Cursor</h2>
 <p>PlaneWX is now in the Cursor Marketplace. It joins Claude, Grok, ChatGPT, Gemini and Perplexity as an assistant you can link to your PlaneWX account, so you can ask about your flying in Cursor chat and get answers from your own PlaneWX data.</p>
