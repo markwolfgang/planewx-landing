@@ -57,4 +57,8 @@ describe("partner short links in middleware", () => {
     expect(run("https://www.planewx.ai/eaa-members").rewrite).toBeNull()
     expect(run("https://www.planewx.ai/eaa").rewrite).toBeNull()
   })
+
+  it("does not rewrite the Piper Flyer and Cessna Flyer reader page", () => {
+    expect(run("https://www.planewx.ai/flyer-members").rewrite).toBeNull()
+  })
 })

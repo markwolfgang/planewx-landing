@@ -38,6 +38,7 @@ describe("partner short-link allowlist", () => {
     "/unknown",
     "/eaa",
     "/eaa-members",
+    "/flyer-members",
   ])(
     "leaves %s alone",
     (path) => {
