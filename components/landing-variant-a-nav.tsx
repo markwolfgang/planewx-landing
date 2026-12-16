@@ -14,6 +14,7 @@ const BASE_NAV_LINKS = [
   { href: "/events", label: "Events" },
   { href: "/research/turbulence-safety", label: "Research" },
   { href: "/learn", label: "Learn" },
+  { href: "https://shop.planewx.ai", label: "Shop" },
 ] as const
 
 type Props = {
