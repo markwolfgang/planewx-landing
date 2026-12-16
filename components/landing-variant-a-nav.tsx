@@ -95,7 +95,7 @@ export function LandingVariantANav({ variant }: Props) {
           </span>
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-4 min-w-0 shrink">
+        <div className="flex items-center gap-2 sm:gap-4 lg:gap-3 xl:gap-4 min-w-0 shrink">
           {navLinks.map((link) => (
             <a
               key={link.href}
