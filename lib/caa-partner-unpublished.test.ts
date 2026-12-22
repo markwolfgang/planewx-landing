@@ -104,7 +104,9 @@ describe("CAA press release published in NEWS_ITEMS", () => {
 
     const published = getPublishedNewsItems()
     expect(published.some((n) => n.slug === SLUG)).toBe(true)
-    expect(published.findIndex((n) => n.slug === SLUG)).toBeLessThan(3)
+    expect(published.findIndex((n) => n.slug === SLUG)).toBeLessThan(
+      published.findIndex((n) => n.slug === "planewx-connects-to-perplexity"),
+    )
     expect(NEWS_ITEMS.find((n) => n.slug === SLUG)?.draft).toBeFalsy()
     const obstacles = published.find(
       (n) => n.slug === "charted-obstacles-airport-airspace-facts",

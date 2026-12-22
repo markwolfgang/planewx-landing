@@ -75,7 +75,7 @@ export const NEWS_ITEMS: NewsItem[] = [
       "New in PlaneWX: a My Aircraft shortcut in the menu and Change Aircraft on trips, legs, journeys and briefings, so switching airplanes takes a few taps.",
     date: "December 21, 2026",
     isoDate: "2026-12-21",
-    draft: true,
+    draft: false,
     body: `
 <p>A Pro Pilot asked for this feature, and it's live now. If you fly more than one airplane, switching a trip from one aircraft to another used to mean opening Edit Trip and working through the form. Now it's a few taps, from wherever you already are.</p>
 
