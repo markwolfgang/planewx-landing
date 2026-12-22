@@ -65,6 +65,57 @@ export interface NewsItem {
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    slug: "change-aircraft-my-aircraft",
+    category: "Product",
+    title: "Change Aircraft From Any Upcoming Trip",
+    excerpt:
+      "PlaneWX now puts My Aircraft right in the menu, and adds Change Aircraft to upcoming trips, individual legs, multi-leg journeys and the briefing itself. Pick the airplane you're flying and the trip re-briefs with that aircraft's defaults.",
+    seoTitle: "PlaneWX: Change Aircraft on Any Upcoming Trip",
+    seoDescription:
+      "New in PlaneWX: a My Aircraft shortcut in the menu and Change Aircraft on trips, legs, journeys and briefings, so switching airplanes takes a few taps.",
+    date: "December 21, 2026",
+    isoDate: "2026-12-21",
+    draft: false,
+    body: `
+<p>A Pro Pilot asked for this feature, and it's live now. If you fly more than one airplane, switching a trip from one aircraft to another used to mean opening Edit Trip and working through the form. Now it's a few taps, from wherever you already are.</p>
+
+<h2>My Aircraft, right in the menu</h2>
+<p>Open the <strong>Profile</strong> menu (or <strong>Menu</strong> on your phone) and you'll see <strong>My Aircraft</strong> between My Profile and My Flights. It takes you straight to the Aircraft tab in your Profile, where you add, edit or set your default aircraft.</p>
+<figure class="not-prose my-8">
+  <img src="/news/change-aircraft-my-aircraft-menu.png" alt="The PlaneWX Profile menu open, with My Aircraft listed between My Profile and My Flights." loading="lazy" class="mx-auto w-full max-w-2xl rounded-xl border border-white/10" />
+  <figcaption class="mt-3 text-center text-sm italic text-white/45">My Aircraft now sits in the Profile menu, between My Profile and My Flights.</figcaption>
+</figure>
+
+<h2>Change Aircraft, three ways</h2>
+<p><strong>Change Aircraft</strong> shows up for pilots who have two or more aircraft saved. It opens a small picker listing your aircraft by tail and type, with your default marked. Under the list it tells you which cruise speed, altitude and flight rules the trip will use, so you know what you're about to get before you save. When you save, the trip re-briefs with the new aircraft.</p>
+
+<p><strong>1. On a multi-leg journey, change every leg at once.</strong> Open the journey's ⋮ menu and pick <strong>Change Aircraft</strong> at the top. Every leg that hasn't departed switches to the new aircraft and re-briefs.</p>
+<figure class="not-prose my-8">
+  <img src="/news/change-aircraft-trip-group.png" alt="A two-leg journey, MMSD to KNEW to KSFB, with its menu open and Change Aircraft at the top of the menu." loading="lazy" class="mx-auto w-full max-w-2xl rounded-xl border border-white/10" />
+  <figcaption class="mt-3 text-center text-sm italic text-white/45">From a trip group's menu, Change Aircraft switches every leg that hasn't departed.</figcaption>
+</figure>
+
+<p><strong>2. On an individual leg.</strong> Flying a different airplane for just one leg? Open that leg's ⋮ menu and pick <strong>Change Aircraft</strong> under Edit Leg. Only that leg changes.</p>
+<figure class="not-prose my-8">
+  <img src="/news/change-aircraft-single-leg.png" alt="Leg 1 of a journey, MMSD to KNEW, with its menu open and Change Aircraft listed under Edit Leg." loading="lazy" class="mx-auto w-full max-w-2xl rounded-xl border border-white/10" />
+  <figcaption class="mt-3 text-center text-sm italic text-white/45">On a single leg, Change Aircraft changes that leg only.</figcaption>
+</figure>
+
+<p><strong>3. Inside a briefing.</strong> Open the <strong>Trip</strong> menu at the top of the briefing and pick <strong>Change Aircraft</strong> under Edit Trip. It works on single-leg trips too, from the trip card's ⋮ menu.</p>
+<figure class="not-prose my-8">
+  <img src="/news/change-aircraft-briefing.png" alt="A PlaneWX briefing with a 77% WX Score and the Trip menu open, showing Change Aircraft under Edit Trip." loading="lazy" class="mx-auto w-full max-w-2xl rounded-xl border border-white/10" />
+  <figcaption class="mt-3 text-center text-sm italic text-white/45">Inside a briefing, Change Aircraft is in the Trip menu.</figcaption>
+</figure>
+
+<h2>What stays the same</h2>
+<p>Change Aircraft saves through the same Edit Trip path you already use, so the trip keeps its briefing history and the usual checks. If a save stops on a terrain, runway or time zone question, Edit Trip opens so you can answer it. Legs that have already departed, legs in the hour after departure, and archived trips keep their aircraft, just as they do in Edit Trip today.</p>
+
+<p>Thanks to the Pro Pilot who asked for this. If something in PlaneWX is slowing you down, tell me. I'd rather hear about it.</p>
+
+<p>Best Regards,<br/>Mark</p>
+`,
+  },
+  {
     slug: "planewx-in-cursor-marketplace",
     category: "Product",
     title: "PlaneWX is now in the Cursor Marketplace",
