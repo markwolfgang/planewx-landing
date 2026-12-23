@@ -33,7 +33,8 @@ describe("Piper Flyer and Cessna Flyer reader campaign", () => {
   it("registers /flyer-members on the sitemap and keeps it off partner short links", () => {
     const sitemap = readFileSync(join(root, "app/sitemap.ts"), "utf8")
     const paths = readFileSync(join(root, "lib/partner-paths.ts"), "utf8")
-    expect(sitemap).toContain("`${baseUrl}/flyer-members`")
+    expect(sitemap).toContain("staticEntry('/flyer-members'")
+    expect(sitemap).toContain("'/flyer-members': '2026-12-11'")
     expect(paths).toContain('"flyer-members"')
     expect(paths).not.toMatch(/flyer-members"\s*:\s*"FLYER/)
   })
