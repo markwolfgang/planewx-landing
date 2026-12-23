@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
 import { notFound } from "next/navigation"
-import { connection } from "next/server"
 import {
   getSoroArticles,
   getSoroArticleBySlug,
@@ -19,8 +18,15 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  const articles = await getSoroArticles()
-  return articles.map((a) => ({ slug: a.slug }))
+  try {
+    const articles = await getSoroArticles()
+    return articles.map((a) => ({ slug: a.slug }))
+  } catch (error) {
+    // Soro unreachable at build time: skip prerendering rather than fail the
+    // deploy. dynamicParams = true still renders each slug on first request.
+    console.error("generateStaticParams: Soro list unavailable", error)
+    return []
+  }
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -48,17 +54,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params
+  // getSoroArticleBySlug returns null only for a confirmed 404 and throws on
+  // any upstream failure, so a Soro outage keeps the stale ISR page instead of
+  // becoming a cached 404. No connection()/no-store here: those are dynamic
+  // APIs and make an ISR page throw DYNAMIC_SERVER_USAGE (500).
   const article = await getSoroArticleBySlug(slug)
-  if (!article) {
-    // Confirmed miss after a no-store list refetch — wait for a real request so
-    // Next does not ISR-cache this 404 for revalidate (3600s). A post published
-    // minutes later would otherwise stay soft-404 until the hour rolled over.
-    await connection()
-    notFound()
-  }
+  if (!article) notFound()
 
   const override = BLOG_OVERRIDES[slug]
-  const baseContent = override?.html ?? (await getSoroArticleContent(article.id))
+  const baseContent =
+    override?.html ?? article.content ?? (await getSoroArticleContent(article.id))
   const append = BLOG_APPENDS[slug]
   const content = baseContent && append ? `${baseContent}\n${append}` : baseContent
 

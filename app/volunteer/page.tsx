@@ -16,6 +16,7 @@ import {
   isAngelFlightRef,
   isSkyHopeRef,
   isVolunteerProductionDeploy,
+  volunteerExistingAccountProfileUrl,
   ANGEL_FLIGHT_CAMPAIGN_CODE,
   SKYHOPE_CAMPAIGN_CODE,
   VOLUNTEER_CAMPAIGN_CODE,
@@ -30,11 +31,11 @@ type VolunteerPageProps = {
 const ACA_METADATA: Metadata = {
   title: "Volunteer Pilots | PlaneWX",
   description:
-    "PlaneWX supports pilots who fly volunteer missions for people and animals in need. Enter your CMF or NGF call sign from your volunteer pilot organization, start a 2-week Pro Plus trial, and get 30% off the annual plan for each year you're an active volunteer pilot.",
+    "PlaneWX supports pilots who fly volunteer missions for people and animals in need. Enter your CMF, SYH, NGF or HRF call sign from your volunteer pilot organization, start a 2-week Pro Plus trial, and get 30% off the annual plan for each year you're an active volunteer pilot.",
   openGraph: {
     title: "Welcome volunteer pilots | PlaneWX",
     description:
-      "Decision support for volunteer missions moving people and animals. Highest discount PlaneWX has offered. Enter your CMF or NGF call sign from your volunteer pilot organization and start a 2-week Pro Plus trial.",
+      "Decision support for volunteer missions moving people and animals. Highest discount PlaneWX has offered. Enter your CMF, SYH, NGF or HRF call sign from your volunteer pilot organization and start a 2-week Pro Plus trial.",
     type: "website",
     url: "https://www.planewx.ai/volunteer",
   },
@@ -42,7 +43,7 @@ const ACA_METADATA: Metadata = {
     card: "summary_large_image",
     title: "Welcome volunteer pilots | PlaneWX",
     description:
-      "Decision support for volunteer missions moving people and animals. Highest discount PlaneWX has offered. Enter your CMF or NGF call sign from your volunteer pilot organization and start a 2-week Pro Plus trial.",
+      "Decision support for volunteer missions moving people and animals. Highest discount PlaneWX has offered. Enter your CMF, SYH, NGF or HRF call sign from your volunteer pilot organization and start a 2-week Pro Plus trial.",
   },
   alternates: {
     canonical: "https://www.planewx.ai/volunteer",
@@ -120,7 +121,7 @@ export default async function VolunteerPage({ searchParams }: VolunteerPageProps
       {/*
         Default campaign: ACA (migrations/20260922_aca_volunteer_campaign_code.sql).
         Call signs: migrations/20260922_volunteer_call_signs.sql
-        Generic gate accepts CMF, NGF, or SYH. Visible copy names CMF or NGF.
+        Generic gate accepts CMF, NGF, or SYH. Visible copy names CMF, SYH, NGF or HRF.
         SYH routes silently to SKYHOPE. Discount membership is confirmed in the app.
         SkyHope: ?ref=SKYHOPE, SYH gate (lib/volunteer-landing.ts registry).
         ?ref=ANGELFLIGHT: same generic gate; ref kept for tracking.
@@ -270,7 +271,7 @@ export default async function VolunteerPage({ searchParams }: VolunteerPageProps
                 <strong className="text-white font-semibold">
                   30% off the annual plan for each year you&apos;re an active volunteer pilot
                 </strong>
-                . Enter your CMF or NGF call sign from your volunteer pilot organization below. Safer
+                . Enter your CMF, SYH, NGF or HRF call sign from your volunteer pilot organization below. Safer
                 decisions on missions like yours are exactly why we built this.
               </p>
             </>
@@ -338,7 +339,7 @@ export default async function VolunteerPage({ searchParams }: VolunteerPageProps
                 <p className="text-white/60 leading-relaxed text-sm sm:text-base">
                   {isSkyHope
                     ? "Use your SkyHope (SYH) call sign. We validate it before signup unlocks."
-                    : "Use your CMF or NGF call sign from your volunteer pilot organization. We validate it before signup unlocks."}
+                    : "Use your CMF, SYH, NGF or HRF call sign from your volunteer pilot organization. We validate it before signup unlocks."}
                 </p>
               </div>
             </li>
@@ -373,7 +374,7 @@ export default async function VolunteerPage({ searchParams }: VolunteerPageProps
                         30% off the annual plan for each year you&apos;re an active volunteer
                         pilot
                       </strong>
-                      , from the SkyHope call sign you entered on this page. You do not type a separate coupon code at
+                      , from the SkyHope call sign saved on your account. You do not type a separate coupon code at
                       checkout. You remain PIC.
                     </>
                   ) : (
@@ -383,20 +384,39 @@ export default async function VolunteerPage({ searchParams }: VolunteerPageProps
                         30% off the annual plan for each year you&apos;re an active volunteer
                         pilot
                       </strong>
-                      , from the call sign you entered on this page. You do not type a separate coupon code at checkout.
+                      , from the call sign saved on your account. You do not type a separate coupon code at checkout.
                     </>
                   )}
                 </p>
                 <ul className="space-y-2 text-sm text-white/50">
                   <li className="flex items-start gap-2">
                     <Check className="h-4 w-4 text-emerald-400 mt-0.5 shrink-0" aria-hidden />
-                    Call sign is saved with this visit and passed into signup
+                    A new account gets the call sign saved at signup
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="h-4 w-4 text-emerald-400 mt-0.5 shrink-0" aria-hidden />
+                    A signed-in pilot who opens the sign-up link has it saved on first use when the account has none
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="h-4 w-4 text-emerald-400 mt-0.5 shrink-0" aria-hidden />
+                    A pilot who already has an account adds the call sign on the web: Profile, Subscription tab, Volunteer call sign
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="h-4 w-4 text-emerald-400 mt-0.5 shrink-0" aria-hidden />
                     Applies for each year you&apos;re an active volunteer pilot
                   </li>
                 </ul>
+                {isProduction && (
+                  <p className="text-sm text-white/60">
+                    Already have an account?{" "}
+                    <a
+                      href={volunteerExistingAccountProfileUrl()}
+                      className="text-sky-400 underline underline-offset-2 hover:text-sky-300"
+                    >
+                      Add your call sign in Profile, Subscription tab
+                    </a>
+                  </p>
+                )}
               </div>
             </li>
           </ol>

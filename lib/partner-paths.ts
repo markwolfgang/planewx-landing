@@ -56,6 +56,12 @@ export const RESERVED_PARTNER_PATH_SLUGS = new Set([
   "volunteer",
   "partners",
   "ambassadors",
+  // Dedicated member page. Do not rewrite it to the homepage funnel.
+  "eaa-members",
+  // Piper Flyer and Cessna Flyer reader page. Do not rewrite it to the homepage funnel.
+  "flyer-members",
+  // Static AirVenture kit at public/eaa/index.html. Keep /eaa off the short-link list.
+  "eaa",
   "_next",
 ])
 

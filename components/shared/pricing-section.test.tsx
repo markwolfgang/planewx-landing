@@ -86,7 +86,12 @@ describe("pricing-section Pro Plus AI Connector", () => {
     )
     expect(src).toContain('helpPath: "/help/connect-ai-assistant"')
     expect(src).not.toMatch(/coming soon/i)
-    expect(src).toContain("or $59.99/yr (save $36 vs monthly)")
+    expect(src).toContain("CASUAL_ANNUAL.homepageLine")
+    const prices = readFileSync(
+      join(process.cwd(), "lib/annual-plan-prices.ts"),
+      "utf8",
+    )
+    expect(prices).toContain("or $59.99/yr (save $36 vs monthly)")
     expect(src).not.toMatch(/go or no-go|GO\/NO-GO|go\/no-go/i)
 
     const plusBulletsStart = src.indexOf("const PLUS_BULLETS")

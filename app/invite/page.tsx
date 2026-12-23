@@ -8,7 +8,7 @@ import { Loader2, CheckCircle, XCircle, Plane } from "lucide-react"
 
 function InviteContent() {
   const searchParams = useSearchParams()
-  const token = searchParams.get("token")
+  const token = searchParams?.get("token") ?? null
   
   const [status, setStatus] = useState<"loading" | "valid" | "invalid" | "expired" | "used">("loading")
   const [email, setEmail] = useState<string | null>(null)

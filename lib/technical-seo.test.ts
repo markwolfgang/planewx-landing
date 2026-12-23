@@ -67,6 +67,10 @@ describe("technical SEO guards", () => {
     expect(sitemap).toContain("seenBlogSlugs.add(a.slug)")
     expect(sitemap).toContain("STATIC_LASTMOD")
     expect(sitemap).toContain("staticEntry('/dmca'")
+    expect(sitemap).toContain("staticEntry('/eaa-members'")
+    expect(sitemap).toContain("staticEntry('/flyer-members'")
+    expect(sitemap).toContain("'/eaa-members': '2026-12-09'")
+    expect(sitemap).toContain("'/flyer-members': '2026-12-11'")
     expect(sitemap).not.toContain("/events/sun-n-fun-2026")
     expect(sitemap).not.toContain("/invite")
     // Partner funnel rewrite, not a distinct indexable page.

@@ -32,6 +32,10 @@ const nextConfig = {
         destination: "/learn/risk-management-loop",
         permanent: true,
       },
+      // Gift pages live in the app project (served on the bare planewx.ai domain).
+      // www is this landing project, so send /gift and its subpaths there. Query strings carry over.
+      { source: "/gift", destination: "https://planewx.ai/gift", permanent: true },
+      { source: "/gift/:path*", destination: "https://planewx.ai/gift/:path*", permanent: true },
     ]
   },
   async rewrites() {
