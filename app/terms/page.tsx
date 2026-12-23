@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { ArrowLeft } from "lucide-react"
+import { GiftTermsSection } from "./gift-terms-section"
 
 export const metadata = {
   title: "Terms of Service | PlaneWX",
@@ -78,6 +79,8 @@ export default function TermsOfServicePage() {
             <li>Taxes may apply based on your location.</li>
           </ul>
         </Section>
+
+        <GiftTermsSection />
 
         <Section title="5. Content and Ownership">
           <ul className="list-disc space-y-2 pl-6">

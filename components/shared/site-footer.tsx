@@ -74,6 +74,9 @@ export function SiteFooter({ variant }: { variant: string }) {
           <a href="/learn" className="hover:text-white/60 transition-colors" data-testid="footer-learn">
             Learn
           </a>
+          <a href="https://shop.planewx.ai" className="hover:text-white/60 transition-colors" data-testid="footer-shop">
+            Shop
+          </a>
           <a href="/terms" className="hover:text-white/60 transition-colors" data-testid="footer-terms">
             Terms
           </a>

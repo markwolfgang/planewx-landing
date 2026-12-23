@@ -7,6 +7,7 @@ Do not invent numbers. Re-verify every stat at write time.
 
 | Slug | Date | Notes |
 |---|---|---|
+| `planewx-in-cursor-marketplace` | Dec 9, 2026 | **Published** (Dec 10, 2026, on Mark's go): on `/news` (first, newest-first) and `/sitemap.xml`. PlaneWX in the Cursor Marketplace (listing + `/add-plugin planewx`), links Help `/help/connect-ai-assistant#cursor` (live). `lib/news-cursor-marketplace.test.ts` now requires published status. |
 | `caa-fuel-provider-partner` | Nov 7, 2026 | CAA first fuel provider partner press release. Quote-clean + Mark 5:06/5:07 sentence edits. Newest on `/news` and `/news?embed=1` (in-app News drawer). |
 | `planewx-connects-to-perplexity` | Oct 20, 2026 | On `main` / prior newest. |
 | `new-beta-planewx-in-claude-and-grok` | Oct 9, 2026 | MCP connector beta (Claude, Grok), Pro Plus Labs. Two Shorts as 9:16 nocookie iframes. Help `/help/connect-ai-assistant` is admin-only until launch; merge with launch. Mismatch-report tool omitted (admin-only). |

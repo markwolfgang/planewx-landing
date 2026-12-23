@@ -10,6 +10,13 @@ export interface NewsItem {
   category: NewsCategory
   title: string
   excerpt: string
+  /**
+   * Optional SERP-only title. When set, generateMetadata uses it (absolute)
+   * instead of `${title} — PlaneWX Newsroom`. On-page H1 stays `title`.
+   */
+  seoTitle?: string
+  /** Optional SERP-only meta description. Defaults to `excerpt`. */
+  seoDescription?: string
   date: string // human-readable, e.g. "August 17, 2026"
   isoDate: string // e.g. "2026-08-17"
   location?: string
@@ -57,6 +64,137 @@ export interface NewsItem {
 }
 
 export const NEWS_ITEMS: NewsItem[] = [
+  {
+    slug: "change-aircraft-my-aircraft",
+    category: "Product",
+    title: "Change Aircraft From Any Upcoming Trip",
+    excerpt:
+      "PlaneWX now puts My Aircraft right in the menu, and adds Change Aircraft to upcoming trips, individual legs, multi-leg journeys and the briefing itself. Pick the airplane you're flying and the trip re-briefs with that aircraft's defaults.",
+    seoTitle: "PlaneWX: Change Aircraft on Any Upcoming Trip",
+    seoDescription:
+      "New in PlaneWX: a My Aircraft shortcut in the menu and Change Aircraft on trips, legs, journeys and briefings, so switching airplanes takes a few taps.",
+    date: "December 21, 2026",
+    isoDate: "2026-12-21",
+    draft: false,
+    body: `
+<p>A Pro Pilot asked for this feature, and it's live now. If you fly more than one airplane, switching a trip from one aircraft to another used to mean opening Edit Trip and working through the form. Now it's a few taps, from wherever you already are.</p>
+
+<h2>My Aircraft, right in the menu</h2>
+<p>Open the <strong>Profile</strong> menu (or <strong>Menu</strong> on your phone) and you'll see <strong>My Aircraft</strong> between My Profile and My Flights. It takes you straight to the Aircraft tab in your Profile, where you add, edit or set your default aircraft.</p>
+<figure class="not-prose my-8">
+  <img src="/news/change-aircraft-my-aircraft-menu.png" alt="The PlaneWX Profile menu open, with My Aircraft listed between My Profile and My Flights." loading="lazy" class="mx-auto w-full max-w-2xl rounded-xl border border-white/10" />
+  <figcaption class="mt-3 text-center text-sm italic text-white/45">My Aircraft now sits in the Profile menu, between My Profile and My Flights.</figcaption>
+</figure>
+
+<h2>Change Aircraft, three ways</h2>
+<p><strong>Change Aircraft</strong> shows up for pilots who have two or more aircraft saved. It opens a small picker listing your aircraft by tail and type, with your default marked. Under the list it tells you which cruise speed, altitude and flight rules the trip will use, so you know what you're about to get before you save. When you save, the trip re-briefs with the new aircraft.</p>
+
+<p><strong>1. On a multi-leg journey, change every leg at once.</strong> Open the journey's ⋮ menu and pick <strong>Change Aircraft</strong> at the top. Every leg that hasn't departed switches to the new aircraft and re-briefs.</p>
+<figure class="not-prose my-8">
+  <img src="/news/change-aircraft-trip-group.png" alt="A two-leg journey, MMSD to KNEW to KSFB, with its menu open and Change Aircraft at the top of the menu." loading="lazy" class="mx-auto w-full max-w-2xl rounded-xl border border-white/10" />
+  <figcaption class="mt-3 text-center text-sm italic text-white/45">From a trip group's menu, Change Aircraft switches every leg that hasn't departed.</figcaption>
+</figure>
+
+<p><strong>2. On an individual leg.</strong> Flying a different airplane for just one leg? Open that leg's ⋮ menu and pick <strong>Change Aircraft</strong> under Edit Leg. Only that leg changes.</p>
+<figure class="not-prose my-8">
+  <img src="/news/change-aircraft-single-leg.png" alt="Leg 1 of a journey, MMSD to KNEW, with its menu open and Change Aircraft listed under Edit Leg." loading="lazy" class="mx-auto w-full max-w-2xl rounded-xl border border-white/10" />
+  <figcaption class="mt-3 text-center text-sm italic text-white/45">On a single leg, Change Aircraft changes that leg only.</figcaption>
+</figure>
+
+<p><strong>3. Inside a briefing.</strong> Open the <strong>Trip</strong> menu at the top of the briefing and pick <strong>Change Aircraft</strong> under Edit Trip. It works on single-leg trips too, from the trip card's ⋮ menu.</p>
+<figure class="not-prose my-8">
+  <img src="/news/change-aircraft-briefing.png" alt="A PlaneWX briefing with a 77% WX Score and the Trip menu open, showing Change Aircraft under Edit Trip." loading="lazy" class="mx-auto w-full max-w-2xl rounded-xl border border-white/10" />
+  <figcaption class="mt-3 text-center text-sm italic text-white/45">Inside a briefing, Change Aircraft is in the Trip menu.</figcaption>
+</figure>
+
+<h2>What stays the same</h2>
+<p>Change Aircraft saves through the same Edit Trip path you already use, so the trip keeps its briefing history and the usual checks. If a save stops on a terrain, runway or time zone question, Edit Trip opens so you can answer it. Legs that have already departed, legs in the hour after departure, and archived trips keep their aircraft, just as they do in Edit Trip today.</p>
+
+<p>Thanks to the Pro Pilot who asked for this. If something in PlaneWX is slowing you down, tell me. I'd rather hear about it.</p>
+
+<p>Best Regards,<br/>Mark</p>
+`,
+  },
+  {
+    slug: "planewx-in-cursor-marketplace",
+    category: "Product",
+    title: "PlaneWX is now in the Cursor Marketplace",
+    excerpt:
+      "Add PlaneWX to Cursor from the Cursor Marketplace and ask about your trips, briefings and WX Scores right in Cursor chat.",
+    date: "December 9, 2026",
+    isoDate: "2026-12-09",
+    draft: false,
+    body: `
+<h2>Now in Cursor</h2>
+<p>PlaneWX is now in the Cursor Marketplace. It joins Claude, Grok, ChatGPT, Gemini and Perplexity as an assistant you can link to your PlaneWX account, so you can ask about your flying in Cursor chat and get answers from your own PlaneWX data.</p>
+<p>The listing is at <a href="https://cursor.com/marketplace/cursor/planewx" target="_blank" rel="noopener noreferrer">cursor.com/marketplace/cursor/planewx</a>. Sign in to Cursor on that page to add the plugin, or type <code>/add-plugin planewx</code> in Cursor chat. The plugin needs Cursor 3.13 or later. When Cursor asks, sign in to PlaneWX, tick Also allow building briefings if you want scored runs, then choose Allow on the consent screen. There is no API key or client ID to set up.</p>
+<p>When you connect, the assistant can read your profile, aircraft, personal minimums, saved trips, Self Debriefs (including private notes, in trimmed form) and FRATs. Only connect assistants you trust. You can disconnect anytime in PlaneWX account settings.</p>
+
+<h2>What you can ask</h2>
+<p>Cursor works from the same PlaneWX tools as every other assistant:</p>
+<ul>
+<li><strong>Your saved trips and briefings.</strong> The same briefing and WX Score you see in the app, without scoring again. "What upcoming trips do I have?"</li>
+<li><strong>A WX Score for a route and time.</strong> "What's the WX Score for KGDJ to 8V2 Saturday at 9 AM in my Cirrus?" It uses your personal minimums and aircraft.</li>
+<li><strong>Departure windows.</strong> Ranked candidate times for a route and day, and "Save that time as a trip" to add one to PlaneWX.</li>
+<li><strong>Your limits.</strong> "What are my limits?" shows your real usage and what is left for today.</li>
+</ul>
+<p>A new WX Score, departure windows and saving a trip need Also allow building briefings. Each scored run counts toward your daily limit and doesn't change the saved briefing in the app.</p>
+
+<h2>You're still the PIC</h2>
+<p>Weather decision support only. You are pilot in command. PlaneWX never tells you to go or not to go, and neither does the connector. The assistant relays the WX Score and what drives it, and it can get things wrong, so check the full briefing in PlaneWX before you fly. The GO / NO-GO call stays with you.</p>
+
+<h2>Who can use it</h2>
+<p>The AI assistant connector is a Pro Plus Labs feature, and Pro Plus trials include it. Turn it on first under Profile, Preferences, PlaneWX Labs (the switch is labeled AI assistant connector).</p>
+<p>Full steps for every assistant are in Help: <a href="https://app.planewx.ai/help/connect-ai-assistant#cursor">Connect PlaneWX to your AI assistant</a>.</p>
+
+<p>Best Regards,<br/>Mark</p>
+`,
+  },
+  {
+    slug: "charted-obstacles-airport-airspace-facts",
+    category: "Product",
+    title: "Charted Obstacles and Airport Airspace Facts Now in the PlaneWX Briefing",
+    excerpt:
+      "FAA charted obstacles and airport airspace facts now show up in four places in your PlaneWX briefing. Facts only: they add no WX Score points and no FRAT points.",
+    seoTitle: "PlaneWX Adds Charted Obstacles and Airport Airspace Facts",
+    seoDescription:
+      "PlaneWX briefings now show FAA charted obstacles and airport airspace facts on the route map, in Gotchas, and on the Departure and Arrival cards.",
+    date: "November 18, 2026",
+    isoDate: "2026-11-18",
+    location: "St. Petersburg, Florida",
+    heroImage: {
+      src: "/news/obstacles-route-map.webp",
+      alt: "PlaneWX full route map from KOWD to KBED with the Charted obstacles layer on, three tower pins near the route, and the obstacle legend box",
+      width: 1824,
+      height: 1448,
+      caption: "The full route map with the Charted obstacles layer on and the legend box open.",
+    },
+    body: `
+<p><strong>St. Petersburg, Florida. November 18, 2026.</strong> PlaneWX briefings now show charted obstacles from the FAA Digital Obstacle File and airport airspace facts from FAA Class Airspace data. Both are facts only. They add 0 WX Score points and 0 FRAT points, and the WX Score and the FRAT total are the same with these rows shown or hidden.</p>
+
+<h2>Where you see it in the briefing</h2>
+<p>Charted obstacles and airport airspace facts show up in four places.</p>
+<ol>
+<li><strong>Route map.</strong> On the full route map, the <strong>Charted obstacles</strong> layer plots the obstacles from the Gotchas line below. It starts on, and you can turn it off in the layer list. Each pin sits on the charted position and carries the height above ground. Tap a pin for its type, height in ft AGL, top in ft MSL, where it sits along the route, lighting and FAA accuracy. A ring shows the charted position accuracy. The legend names the FAA Digital Obstacle File edition in use.</li>
+<li><strong>Gotchas.</strong> A line headed <strong>Potential obstacle hazard en route</strong> counts charted obstacles 200 ft AGL and taller within 4 NM of the route. With a planned altitude below 18,000 ft, it lists those whose top is within 1,000 ft of your planned altitude or higher, or within 2,000 ft over a mountainous segment. With no planned altitude, or a planned altitude of 18,000 ft or higher, the line shows tops only and does not compare them with your planned altitude. In the climb and descent it checks against a 200 ft/NM climb path and a 3 degree descent path. Each obstacle shows its distance along the route, which side of the route it is on, whether it is lit, and how far its top is below or above your altitude or path.</li>
+<li><strong>Departure and Arrival cards.</strong> Each airport card now ends with two rows. <strong>Airport airspace facts</strong> joins the facts that apply: towered or no tower, a Class D top, the nearest Class B surface area or shelf with its floor and distance, and inside Mode C veil. <strong>Charted obstacles</strong> with the airport identifier names the lead flagged obstacle near the field and how many more there are. Tap Show for the full list.</li>
+<li><strong>Charted obstacles along the route.</strong> A strip below the airport cards covers the route between the airports. It lists the same obstacles as the Gotchas line and the map pins.</li>
+</ol>
+
+<h2>What it covers</h2>
+<p>The FAA Digital Obstacle File lists charted man-made objects such as towers, poles, windmills and buildings in the U.S. and Puerto Rico, 100 ft AGL and taller. It is not a complete list of obstacles. Objects built after the release, objects not yet charted, terrain and trees are not in it. A missing line is not a statement that nothing is there.</p>
+
+<p>PlaneWX shows facts, not a clearance statement. It does not state a margin over an obstacle. Charts and ForeFlight remain the source of truth, and the pilot in command makes the call.</p>
+
+<p>The full guide, including how to read the FAA accuracy codes and each airspace fact, is at <a href="https://app.planewx.ai/help/obstacles">app.planewx.ai/help/obstacles</a>.</p>
+
+<h2>About PlaneWX</h2>
+<p>Fly like it's your job. PlaneWX is the decision support system for general aviation. It gives pilots professional-grade tools and builds professional-grade habits that make flying safer. The loop is WX Score, FRAT, GO / NO-GO and Self Debrief (early access). PlaneWX never recommends GO or NO-GO. The pilot makes the call.</p>
+
+<h2>Media contact</h2>
+<p>Mark Wolfgang, PlaneWX<br/><a href="mailto:hello@planewx.ai">hello@planewx.ai</a><br/><a href="https://www.planewx.ai">www.planewx.ai</a></p>
+`,
+  },
   {
     slug: "caa-fuel-provider-partner",
     category: "Partnerships",
@@ -289,6 +427,9 @@ export const NEWS_ITEMS: NewsItem[] = [
     title: "Self Debrief Is Now on Every Plan, Free Included",
     excerpt:
       "Self Debrief, the look back after you land, is now on every PlaneWX plan, Free included. Start one from the post-flight email or the bell, or find it under My Flights. Safety isn't premium.",
+    seoTitle: "PlaneWX Self Debrief Now Free on Every Plan",
+    seoDescription:
+      "Self Debrief, the look back after you land, is now on every PlaneWX plan including Free. Start from the post-flight email, the bell, or My Flights today.",
     date: "October 2, 2026",
     isoDate: "2026-10-02",
     location: "St. Petersburg, Florida",

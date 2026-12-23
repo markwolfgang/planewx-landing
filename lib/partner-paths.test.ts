@@ -29,7 +29,17 @@ describe("partner short-link allowlist", () => {
     },
   )
 
-  it.each(["/", "/flightchops/extra", "/flightchops.png", "/news", "/flightchop", "/unknown"])(
+  it.each([
+    "/",
+    "/flightchops/extra",
+    "/flightchops.png",
+    "/news",
+    "/flightchop",
+    "/unknown",
+    "/eaa",
+    "/eaa-members",
+    "/flyer-members",
+  ])(
     "leaves %s alone",
     (path) => {
       expect(partnerCodeFromPathname(path)).toBeNull()

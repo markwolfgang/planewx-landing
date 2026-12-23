@@ -134,7 +134,7 @@ export function LandingPage() {
   const [referralCode, setReferralCode] = useState<string | null>(null)
 
   useEffect(() => {
-    const refParam = searchParams.get("ref")
+    const refParam = searchParams?.get("ref")
     if (refParam) {
       localStorage.setItem("planewx_referral", refParam.toUpperCase())
       setReferralCode(refParam.toUpperCase())
