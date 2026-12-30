@@ -134,4 +134,20 @@ describe("pinned campaign code", () => {
     expect(JSON.parse(String(init.body))).toEqual({ code: "EAA-WEB", lp: "eaaweb" })
     expect(fetchMock.mock.calls[0][0]).toBe("/api/campaign-visit")
   })
+
+  it("records EJOPA even when the URL carries a different ref", async () => {
+    window.history.replaceState({}, "", "/ejopa?ref=OTHER")
+    const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 200 }))
+    vi.stubGlobal("fetch", fetchMock)
+
+    render(<VariantTracker variant="ejopa" defaultCode="EJOPA" pinCode />)
+
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalled()
+    })
+    expect(localStorage.getItem("planewx_referral")).toBe("EJOPA")
+    const init = fetchMock.mock.calls[0][1] as RequestInit
+    expect(JSON.parse(String(init.body))).toEqual({ code: "EJOPA", lp: "ejopa" })
+    expect(fetchMock.mock.calls[0][0]).toBe("/api/campaign-visit")
+  })
 })
