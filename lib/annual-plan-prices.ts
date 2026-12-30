@@ -1,10 +1,28 @@
 /**
- * Annual PlaneWX list prices.
+ * PlaneWX list prices.
  *
- * The homepage pricing section and the EAA member page both read this module.
- * Do not add a second price list, and do not store a discounted EAA price here.
- * EAA20 is 20% off the first year at checkout.
+ * The homepage pricing section and the partner member pages read this module.
+ * Do not add a second price list, and do not store a discounted partner price here.
+ * EAA20 is 20% off the first year at checkout. EJOPA20 is 20% off any plan.
  */
+
+export const CASUAL_MONTHLY = {
+  name: "Casual",
+  amount: "$7.99",
+  per: "/month",
+} as const
+
+export const PRO_MONTHLY = {
+  name: "Pro",
+  amount: "$14.99",
+  per: "/month",
+} as const
+
+export const PRO_PLUS_MONTHLY = {
+  name: "Pro Plus",
+  amount: "$29.99",
+  per: "/month",
+} as const
 
 export const CASUAL_ANNUAL = {
   name: "Casual",
@@ -38,3 +56,6 @@ export const PRO_PLUS_ANNUAL = {
 
 /** Annual plans the EAA member rate applies to, lowest tier first. */
 export const ANNUAL_PLANS = [CASUAL_ANNUAL, PRO_ANNUAL, PRO_PLUS_ANNUAL] as const
+
+/** Monthly list prices, lowest tier first. Same amounts the homepage shows. */
+export const MONTHLY_PLANS = [CASUAL_MONTHLY, PRO_MONTHLY, PRO_PLUS_MONTHLY] as const

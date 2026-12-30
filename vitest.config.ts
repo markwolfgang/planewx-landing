@@ -21,6 +21,7 @@ export default defineConfig({
       "app/boldface/**/*.test.tsx",
       "app/eaa-members/**/*.test.tsx",
       "app/flyer-members/**/*.test.tsx",
+      "app/ejopa/**/*.test.tsx",
     ],
   },
   resolve: {
