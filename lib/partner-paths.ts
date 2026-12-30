@@ -21,6 +21,21 @@ export const PARTNER_PATH_CODES: Record<string, string> = {
 }
 
 /**
+ * Dedicated partner landing pages. These render their own routes.
+ * They must stay off PARTNER_PATH_CODES so middleware does not rewrite them
+ * to the homepage funnel.
+ */
+export const DEDICATED_PARTNER_PAGE_SLUGS = [
+  "tbmopa",
+  "dtsb",
+  "glens-hangar",
+  "dust-off-mike",
+  "don-medine",
+  "5x5",
+  "flyte",
+] as const
+
+/**
  * Existing (and likely) app routes that must never be registered as partner slugs.
  * Allowlist-only matching already protects these; this set is a guardrail.
  */
@@ -60,6 +75,14 @@ export const RESERVED_PARTNER_PATH_SLUGS = new Set([
   "eaa-members",
   // Piper Flyer and Cessna Flyer reader page. Do not rewrite it to the homepage funnel.
   "flyer-members",
+  // Dedicated partner landing pages. Do not rewrite these to the homepage funnel.
+  "tbmopa",
+  "dtsb",
+  "glens-hangar",
+  "dust-off-mike",
+  "don-medine",
+  "5x5",
+  "flyte",
   // Static AirVenture kit at public/eaa/index.html. Keep /eaa off the short-link list.
   "eaa",
   "_next",

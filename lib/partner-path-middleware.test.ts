@@ -61,4 +61,16 @@ describe("partner short links in middleware", () => {
   it("does not rewrite the Piper Flyer and Cessna Flyer reader page", () => {
     expect(run("https://www.planewx.ai/flyer-members").rewrite).toBeNull()
   })
+
+  it.each([
+    "/tbmopa",
+    "/dtsb",
+    "/glens-hangar",
+    "/dust-off-mike",
+    "/don-medine",
+    "/5x5",
+    "/flyte",
+  ])("does not rewrite the dedicated partner page %s", (path) => {
+    expect(run(`https://www.planewx.ai${path}`).rewrite).toBeNull()
+  })
 })

@@ -138,6 +138,8 @@ export function middleware(request: NextRequest) {
 
   // Partner short links (e.g. /runway leads to homepage funnel with ref=RUNWAY).
   // Allowlist-only. Never steals reserved routes like /apps, /osh, /news.
+  // Dedicated partner pages (/tbmopa, /dtsb, /glens-hangar, /dust-off-mike,
+  // /don-medine, /5x5, /flyte) stay reserved so they render their own routes.
   const partnerCode = partnerCodeFromPathname(pathname)
   const isHomepageFunnel = pathname === "/" || Boolean(partnerCode)
 
@@ -176,6 +178,13 @@ export const config = {
     "/runway",
     "/flightchops",
     "/flightfollower",
+    "/tbmopa",
+    "/dtsb",
+    "/glens-hangar",
+    "/dust-off-mike",
+    "/don-medine",
+    "/5x5",
+    "/flyte",
     "/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|css|js|map|woff2?|ttf|otf|html)$).*)",
   ],
 }

@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest"
 import {
+  DEDICATED_PARTNER_PAGE_SLUGS,
   PARTNER_PATH_CODES,
   RESERVED_PARTNER_PATH_SLUGS,
   partnerCodeFromPathname,
@@ -39,6 +40,13 @@ describe("partner short-link allowlist", () => {
     "/eaa",
     "/eaa-members",
     "/flyer-members",
+    "/tbmopa",
+    "/dtsb",
+    "/glens-hangar",
+    "/dust-off-mike",
+    "/don-medine",
+    "/5x5",
+    "/flyte",
   ])(
     "leaves %s alone",
     (path) => {
@@ -51,6 +59,14 @@ describe("partner short-link allowlist", () => {
       expect(slug).toBe(slug.toLowerCase())
       expect(code).toBe(code.toUpperCase())
       expect(RESERVED_PARTNER_PATH_SLUGS.has(slug)).toBe(false)
+    }
+  })
+
+  it("reserves every dedicated partner landing slug so it is not a short link", () => {
+    for (const slug of DEDICATED_PARTNER_PAGE_SLUGS) {
+      expect(RESERVED_PARTNER_PATH_SLUGS.has(slug)).toBe(true)
+      expect(PARTNER_PATH_CODES[slug]).toBeUndefined()
+      expect(partnerCodeFromPathname(`/${slug}`)).toBeNull()
     }
   })
 })

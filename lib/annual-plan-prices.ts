@@ -4,6 +4,9 @@
  * The homepage pricing section and the EAA member page both read this module.
  * Do not add a second price list, and do not store a discounted EAA price here.
  * EAA20 is 20% off the first year at checkout.
+ *
+ * Monthly list prices match the homepage Casual, Pro Monthly, and Pro Plus
+ * monthly cards. Partner pages that cover monthly plans read these strings.
  */
 
 export const CASUAL_ANNUAL = {
@@ -38,3 +41,24 @@ export const PRO_PLUS_ANNUAL = {
 
 /** Annual plans the EAA member rate applies to, lowest tier first. */
 export const ANNUAL_PLANS = [CASUAL_ANNUAL, PRO_ANNUAL, PRO_PLUS_ANNUAL] as const
+
+/** Monthly list prices shown on the homepage pricing section. */
+export const CASUAL_MONTHLY = {
+  name: "Casual",
+  amount: "$7.99",
+  per: "/month",
+} as const
+
+export const PRO_MONTHLY = {
+  name: "Pro",
+  amount: "$14.99",
+  per: "/month",
+} as const
+
+export const PRO_PLUS_MONTHLY = {
+  name: "Pro Plus",
+  amount: "$29.99",
+  per: "/month",
+} as const
+
+export const MONTHLY_PLANS = [CASUAL_MONTHLY, PRO_MONTHLY, PRO_PLUS_MONTHLY] as const
